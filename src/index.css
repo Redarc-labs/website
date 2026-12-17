@@ -88,6 +88,11 @@ body {
   @media (width >= 1024px) { padding-inline: 3.5rem; }
 }
 
+/* Narrow column for single entries; pair with container-site. */
+@utility container-article {
+  max-width: 760px;
+}
+
 @utility sec {
   padding-block: 4.5rem;
   @media (width >= 768px) { padding-block: 6rem; }
@@ -139,8 +144,8 @@ body {
     border-color: var(--color-ink);
   }
   .btn-ink:hover {
-    background: #2a2a2a;
-    border-color: #2a2a2a;
+    background: color-mix(in srgb, var(--color-ink) 84%, var(--color-paper));
+    border-color: color-mix(in srgb, var(--color-ink) 84%, var(--color-paper));
   }
   .btn-wire {
     background: transparent;
@@ -154,26 +159,6 @@ body {
 
   /* Ruled divider */
   .rule { border: none; border-top: 1px solid var(--color-rule); }
-
-  /* Publication / repo list item */
-  .list-item {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--color-rule);
-    transition: background 120ms ease;
-  }
-  .list-item:last-child { border-bottom: 1px solid var(--color-rule); }
-
-  /* Assumption item (bento-ish) */
-  .assum-item {
-    padding: 1.5rem;
-    border: 1px solid var(--color-rule);
-    border-radius: var(--radius-md);
-    transition: border-color 120ms ease;
-  }
-  .assum-item:hover { border-color: var(--color-rule-strong); }
 
   /* Repo card — horizontal */
   .repo-row {
@@ -223,6 +208,137 @@ body {
     color: var(--color-ink);
   }
 
+  /* Page-level type */
+  .h1 {
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    font-weight: 360;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: var(--color-ink);
+    margin: 0;
+  }
+  .lede {
+    font-size: 0.9375rem;
+    color: var(--color-ink-sec);
+    line-height: 1.7;
+    max-width: 58ch;
+    margin: 0 0 2.5rem;
+  }
+  .lede-lg {
+    font-size: clamp(1.05rem, 2vw, 1.4rem);
+    font-weight: 380;
+    letter-spacing: -0.02em;
+    line-height: 1.45;
+    color: var(--color-ink);
+    max-width: 46ch;
+    margin: 0;
+  }
+  .summary {
+    font-size: 1.05rem;
+    color: var(--color-ink-sec);
+    line-height: 1.6;
+    max-width: 60ch;
+    margin: 0 0 1.25rem;
+  }
+  .body { font-size: 0.875rem; color: var(--color-ink-sec); line-height: 1.65; margin: 0; }
+  .body-sm { font-size: 0.8125rem; color: var(--color-ink-sec); line-height: 1.65; margin: 0; }
+
+  /* Small mono labels: venues, dates, counts */
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+  .meta-strong { color: var(--color-ink); font-weight: 700; }
+  .meta-red { color: var(--color-red); }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin-bottom: 0.375rem;
+  }
+  .byline {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+    margin: 0 0 0.625rem;
+  }
+  .empty { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-ink-muted); }
+
+  /* Mono uppercase link with underline rule, e.g. "Read paper ↗" */
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-rule-strong);
+    padding-bottom: 1px;
+    transition: border-color 120ms ease;
+  }
+  .arrow-link:hover { border-bottom-color: var(--color-ink); }
+
+  .back-link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-sec);
+    text-decoration: none;
+    margin-bottom: 1rem;
+    transition: color 120ms ease;
+  }
+  .back-link:hover { color: var(--color-ink); }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-sec);
+    text-decoration: none;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 2px;
+    padding: 0.15rem 0.45rem;
+    transition: border-color 120ms ease, color 120ms ease;
+  }
+  .chip:hover { border-color: var(--color-red); color: var(--color-red); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag-red { color: var(--color-red); border-color: var(--color-red); text-decoration: none; }
+
+  /* Lists separated by hairlines: top rule on each row, bottom rule on the last */
+  .ruled > * { border-top: 1px solid var(--color-rule); }
+  .ruled > :last-child { border-bottom: 1px solid var(--color-rule); }
+
+  /* Clickable card (stacked) */
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+  .card:hover { border-color: var(--color-rule-strong); background: var(--color-paper-ruled); }
+  .card-list { display: grid; gap: 0.75rem; }
+  .card .h3, .repo-row .h3 { font-size: 1.05rem; }
+  .repo-row .repo-icon { color: var(--color-ink-faint); flex-shrink: 0; margin-top: 0.25rem; transition: color 120ms ease; }
+  .repo-row:hover .repo-icon { color: var(--color-ink); }
+
   /* Rendered markdown (curriculum modules, workshop write-ups) */
   .prose { color: var(--color-ink-sec); font-size: 0.9375rem; line-height: 1.75; }
   .prose > :first-child { margin-top: 0; }
@@ -250,28 +366,12 @@ body {
   }
 }
 
-/* ─── Shared hover states (used across pages) ───────────────────── */
-.link-paper:hover { border-color: var(--color-ink) !important; }
-.repo-row:hover .repo-icon { color: var(--color-ink) !important; }
-.social-link:hover { border-color: var(--color-red) !important; color: var(--color-red) !important; }
-
 /* ─── Nav scroll state ──────────────────────────────────────────── */
 .nav-solid {
   background: color-mix(in srgb, var(--color-paper) 94%, transparent) !important;
   backdrop-filter: blur(12px);
   border-bottom-color: var(--color-rule) !important;
 }
-
-/* ─── Logo Dark Mode Overrides ──────────────────────────────────── */
-.dark img[src="/logo.svg"] {
-  filter: invert(1) hue-rotate(180deg);
-}
-
-.dark .rdl-logo-wrap svg rect[fill="#FFFFFF"] { fill: transparent !important; }
-.dark .rdl-logo-wrap svg circle[fill="#FFFFFF"] { fill: var(--color-paper) !important; }
-.dark .rdl-logo-wrap svg text[fill="#0F1923"] { fill: var(--color-ink) !important; }
-.dark .rdl-logo-wrap svg tspan[fill="rgba(15,25,35,0.5)"] { fill: var(--color-ink-sec) !important; }
-.dark .rdl-logo-wrap svg text[fill="rgba(15,25,35,0.45)"] { fill: var(--color-ink-sec) !important; }
 
 /* ─── Animations — minimal ──────────────────────────────────────── */
 @keyframes appear {
@@ -283,3 +383,8 @@ body {
 .appear-2 { animation-delay: 0.16s; }
 .appear-3 { animation-delay: 0.24s; }
 .appear-4 { animation-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .appear { animation: none; }
+}

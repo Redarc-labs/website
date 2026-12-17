@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="512" height="512" role="img" aria-label="Redarc Labs">
+  <path d="M16 3.5a12.5 12.5 0 1 1-10.83 6.25" fill="none" stroke="#B83228" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M16 9l6.5 11.5h-13z" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="16" cy="16.5" r="1.6" fill="#B83228"/>
+</svg>

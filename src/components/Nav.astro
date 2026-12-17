@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import Logo from './Logo.astro';
 
 // Section anchors are prefixed with `/` so they resolve to the homepage from
 // any route (e.g. /#publications works from /talks); Community is a real page.
@@ -14,14 +15,8 @@ const links = [
 <nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-200 border-b border-transparent bg-white/0">
   <div class="container-site">
     <div class="flex items-center justify-between h-14">
-      {/* Logo */}
-      <a href="/" aria-label="Redarc Labs" class="flex items-center">
-        <img
-          src="/logo.svg"
-          alt="Redarc Labs"
-          class="h-7 w-auto"
-          style="display: block;"
-        />
+      <a href="/" aria-label="Redarc Labs, home" class="flex items-center">
+        <Logo size={26} />
       </a>
 
       <ul class="hidden md:flex items-center gap-7">
@@ -44,6 +39,8 @@ const links = [
         id="mobile-menu-btn"
         class="md:hidden p-1.5 cursor-pointer text-[var(--color-ink)]"
         aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
       >
         <svg id="menu-icon-closed" viewBox="0 0 18 14" class="w-5 h-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
           <line x1="0" y1="2" x2="18" y2="2" />
@@ -100,13 +97,14 @@ const links = [
     mobileMenuDrawer?.classList.toggle('border-[var(--color-rule)]', isOpen);
     iconClosed?.classList.toggle('hidden', isOpen);
     iconOpen?.classList.toggle('hidden', !isOpen);
+    mobileMenuBtn?.setAttribute('aria-expanded', String(isOpen));
   }
 
   window.addEventListener('scroll', updateNav, { passive: true });
   updateNav(); // init
 
   mobileMenuBtn?.addEventListener('click', toggleMenu);
-  
+
   mobileLinks.forEach(link => {
     link.addEventListener('click', () => {
       if (isOpen) toggleMenu();

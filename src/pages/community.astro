@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Arrow from '../components/Arrow.astro';
 import { getCollection } from 'astro:content';
 
 const [talks, workshops, curriculum, researchLog] = await Promise.all([
@@ -47,36 +49,24 @@ const cards = [
   keywords="interpretability curriculum, AI safety cohort, mechanistic interpretability teaching"
 >
   <main>
-    <section class="sec" style="padding-top: 7rem; background: var(--color-paper); border-bottom: 1px solid var(--color-rule);">
-      <div class="container-site">
-        <div class="grid lg:grid-cols-[220px_1fr] gap-8 lg:gap-16">
-          <div style="padding-top: 0.125rem;">
-            <span class="eyebrow">Community</span>
-            <h2 class="h2" style="margin: 0; line-height: 1.2;">Community</h2>
-          </div>
-          <div>
-            <p style="font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 380; letter-spacing: -0.02em; line-height: 1.45; color: var(--color-ink); max-width: 46ch; margin: 0 0 1.25rem 0;">
-              The lab teaches an eight-session curriculum and runs it with cohorts. Two projects from the first cohort are now under review at NeurIPS 2026 workshops, with the participants as authors.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <Section first eyebrow="Community" title="Community">
+      <p class="lede-lg">
+        The lab teaches an eight-session curriculum and runs it with cohorts. Two projects from the first cohort are now under review at NeurIPS 2026 workshops, with the participants as authors.
+      </p>
+    </Section>
 
     <section class="sec" style="background: var(--color-paper-warm);">
       <div class="container-site">
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map(c => (
-            <a href={c.href} class="repo-row" style="flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1.75rem;">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; width: 100%; gap: 0.75rem;">
-                <span class="eyebrow" style="margin-bottom: 0;">{c.eyebrow}</span>
-                <span style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-muted); letter-spacing: 0.04em;">{c.count}</span>
+            <a href={c.href} class="card" style="gap: 0.75rem;">
+              <div class="meta-row" style="justify-content: space-between; width: 100%; margin: 0;">
+                <span class="eyebrow" style="margin: 0;">{c.eyebrow}</span>
+                <span class="meta" style="text-transform: none;">{c.count}</span>
               </div>
-              <h3 class="h3" style="font-size: 1.05rem;">{c.title}</h3>
-              <p style="font-size: 0.875rem; color: var(--color-ink-sec); line-height: 1.6; margin: 0;">{c.desc}</p>
-              <span class="inline-flex items-center gap-1.5" style="font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink); margin-top: 0.25rem;">
-                Explore <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2 7h10M8 3l4 4-4 4" /></svg>
-              </span>
+              <h2 class="h3">{c.title}</h2>
+              <p class="body">{c.desc}</p>
+              <span class="arrow-link" style="border: 0; margin-top: auto;">Explore <Arrow /></span>
             </a>
           ))}
         </div>
