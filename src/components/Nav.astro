@@ -2,50 +2,41 @@
 import ThemeToggle from './ThemeToggle.astro';
 import Logo from './Logo.astro';
 
-// Section anchors are prefixed with `/` so they resolve to the homepage from
-// any route (e.g. /#publications works from /talks); Community is a real page.
+// Section anchors start with `/` so they resolve to the homepage from any route.
 const links = [
-  { label: 'Publications', href: '/#publications' },
-  { label: 'Research', href: '/#research' },
-  { label: 'Community', href: '/community' },
-  { label: 'About', href: '/#about' },
+  { label: 'Papers', href: '/#papers' },
+  { label: 'Questions', href: '/#questions' },
+  { label: 'Teaching', href: '/community' },
   { label: 'Team', href: '/#team' },
 ];
 ---
-<nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-200 border-b border-transparent bg-white/0">
+<nav id="navbar" class="site-nav">
   <div class="container-site">
-    <div class="flex items-center justify-between h-14">
-      <a href="/" aria-label="Redarc Labs, home" class="flex items-center">
-        <Logo size={26} />
+    <div class="flex items-center justify-between h-[72px] max-md:h-14">
+      <a href="/" aria-label="Redarc Labs, home" class="nav-home">
+        <Logo size={20} />
       </a>
 
-      <ul class="hidden md:flex items-center gap-7">
-        {links.map(l => (
-          <li>
-            <a href={l.href} class="nav-a">{l.label}</a>
-          </li>
+      <ul class="hidden md:flex items-center gap-8">
+        {links.map((l) => (
+          <li><a href={l.href} class="nav-a">{l.label}</a></li>
         ))}
       </ul>
 
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-4">
         <ThemeToggle />
-        <a href="mailto:hello@redarclabs.com" class="btn btn-ink">
-          Contact
-        </a>
+        <a href="mailto:hello@redarclabs.com" class="nav-a">Contact</a>
       </div>
 
-      {/* Mobile toggle */}
       <button
         id="mobile-menu-btn"
-        class="md:hidden p-1.5 cursor-pointer text-[var(--color-ink)]"
-        aria-label="Toggle menu"
+        class="md:hidden p-2 -mr-2 cursor-pointer text-[var(--color-ink)]"
+        aria-label="Menu"
         aria-expanded="false"
         aria-controls="mobile-menu-drawer"
       >
         <svg id="menu-icon-closed" viewBox="0 0 18 14" class="w-5 h-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <line x1="0" y1="2" x2="18" y2="2" />
-          <line x1="0" y1="7" x2="18" y2="7" />
-          <line x1="0" y1="12" x2="18" y2="12" />
+          <line x1="0" y1="2" x2="18" y2="2" /><line x1="0" y1="7" x2="18" y2="7" /><line x1="0" y1="12" x2="18" y2="12" />
         </svg>
         <svg id="menu-icon-open" viewBox="0 0 18 14" class="w-5 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
           <path d="M1 1l16 12M17 1L1 13" />
@@ -54,60 +45,75 @@ const links = [
     </div>
   </div>
 
-  {/* Mobile drawer */}
-  <div
-    id="mobile-menu-drawer"
-    class="md:hidden overflow-hidden transition-all duration-200 max-h-0 bg-[var(--color-paper)] border-t border-transparent"
-  >
-    <div class="container-site py-4 flex flex-col gap-3">
-      {links.map(l => (
-        <a href={l.href} class="nav-a py-1 text-sm mobile-menu-link">
-          {l.label}
-        </a>
+  <div id="mobile-menu-drawer" class="md:hidden hidden border-t border-[var(--color-rule)] bg-[var(--color-paper)]">
+    <div class="container-site py-4 flex flex-col">
+      {links.map((l) => (
+        <a href={l.href} class="nav-a py-2.5 mobile-menu-link">{l.label}</a>
       ))}
-      <div class="flex items-center justify-between mt-1">
-        <a href="mailto:hello@redarclabs.com" class="btn btn-ink w-fit">
-          Contact
-        </a>
-        <ThemeToggle />
-      </div>
+      <a href="mailto:hello@redarclabs.com" class="nav-a py-2.5">Contact</a>
+      <div class="pt-2"><ThemeToggle /></div>
     </div>
   </div>
 </nav>
 
+<style>
+  /* Fixed, opaque, one hairline. No blur, no shrink, no hide. */
+  .site-nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .nav-home { display: flex; align-items: center; text-decoration: none; }
+  .nav-a {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink-sec);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 120ms ease;
+  }
+  .nav-a:hover { color: var(--color-ink); }
+</style>
+
 <script>
-  const navbar = document.getElementById('navbar');
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+  import { animate } from 'animejs';
+
+  const btn = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-menu-drawer');
   const iconClosed = document.getElementById('menu-icon-closed');
   const iconOpen = document.getElementById('menu-icon-open');
-  const mobileLinks = document.querySelectorAll('.mobile-menu-link');
-
-  function updateNav() {
-    navbar?.classList.toggle('nav-solid', window.scrollY > 16);
-  }
-
   let isOpen = false;
 
   function toggleMenu() {
     isOpen = !isOpen;
-    mobileMenuDrawer?.classList.toggle('max-h-0', !isOpen);
-    mobileMenuDrawer?.classList.toggle('max-h-72', isOpen);
-    mobileMenuDrawer?.classList.toggle('border-transparent', !isOpen);
-    mobileMenuDrawer?.classList.toggle('border-[var(--color-rule)]', isOpen);
+    drawer?.classList.toggle('hidden', !isOpen);
     iconClosed?.classList.toggle('hidden', isOpen);
     iconOpen?.classList.toggle('hidden', !isOpen);
-    mobileMenuBtn?.setAttribute('aria-expanded', String(isOpen));
+    btn?.setAttribute('aria-expanded', String(isOpen));
   }
+  btn?.addEventListener('click', toggleMenu);
+  document.querySelectorAll('.mobile-menu-link').forEach((a) =>
+    a.addEventListener('click', () => { if (isOpen) toggleMenu(); }),
+  );
 
-  window.addEventListener('scroll', updateNav, { passive: true });
-  updateNav(); // init
-
-  mobileMenuBtn?.addEventListener('click', toggleMenu);
-
-  mobileLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      if (isOpen) toggleMenu();
+  // Hovering the logo slips the red segment back into line, then out again.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const home = document.querySelector('.nav-home');
+  const seg = home?.querySelector<SVGPathElement>('.logo-seg');
+  if (seg && !reduce) {
+    const shift = parseFloat(getComputedStyle(seg).getPropertyValue('--shift')) || 24;
+    let busy = false;
+    home!.addEventListener('mouseenter', () => {
+      if (busy) return;
+      busy = true;
+      animate(seg, {
+        translateY: [0, shift, 0],
+        duration: 900,
+        ease: 'inOutQuad',
+        onComplete: () => { busy = false; },
+      });
     });
-  });
+  }
 </script>

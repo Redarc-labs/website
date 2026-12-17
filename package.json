@@ -20,6 +20,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@tailwindcss/postcss": "^4.3.1",
+    "animejs": "^5.1.0",
     "astro": "^6.4.6",
     "postcss": "^8.5.15"
   }

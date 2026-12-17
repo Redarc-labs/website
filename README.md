@@ -8,12 +8,13 @@ This is the codebase for [redarclabs.com](https://redarclabs.com), built with [A
 /
 ├── public/
 │   ├── favicon.svg, favicon-32.png, apple-touch-icon.png
-│   ├── logo.svg, mark.svg, mark.png    standalone brand files (for press, slides, other sites)
+│   ├── logo.svg/png, mark.svg/png, wordmark.svg   standalone brand files (for press, slides, other sites)
+│   ├── fonts/           self-hosted Sentient and Switzer (woff2)
 │   ├── og.png                          1200×630 social card
 │   └── robots.txt
-├── scripts/render-brand-assets.mjs     re-renders the PNGs in public/ from the SVGs
+├── scripts/render-brand-assets.mjs     writes every brand file in public/ from src/lib/logo.mjs
 ├── src/
-│   ├── components/      Logo, HeroMark, Nav, Footer, ThemeToggle, Section, Entry, Arrow
+│   ├── components/      Logo, HeroMark, Nav, Footer, ThemeToggle, Section, Entry
 │   ├── content/         markdown collections: curriculum, workshops, talks, research-log
 │   ├── content.config.ts
 │   ├── layouts/Base.astro
@@ -26,12 +27,15 @@ This is the codebase for [redarclabs.com](https://redarclabs.com), built with [A
 
 ## Brand
 
-The mark is an open red arc around a triangle with a central point, a reduced form of the earlier yantra logo. On the site it is drawn inline by `src/components/Logo.astro` (mark + live Inter wordmark), so it follows the light/dark theme through CSS variables: the triangle uses `currentColor`, the arc and point use `--color-red`. Don't use `public/logo.svg` on the site itself; it exists for use elsewhere.
+The name carries the idea: **red** is the misalignment, the **arc** is the whole story. The mark is an arc with one stretch pushed out of line in red. The wordmark is "redarc" drawn in one stroke weight from circles and stems; "labs" is set in Switzer beside it. Standing alone the wordmark's final c is red; in the lockup it is ink.
 
-- Brand red: `#B83228` (light), `#E55B50` (dark)
-- Type: Inter for text, JetBrains Mono for labels
+All geometry lives in `src/lib/logo.mjs` (`MARK`, a heavier `MARK_SMALL` for anything under 24 px, and `WORDMARK`). `src/components/Logo.astro` and `HeroMark.astro` draw it inline, so it follows the light/dark theme: ink parts use `currentColor`, the red segment uses `--color-red`. Don't use `public/logo.svg` on the site itself; it exists for use elsewhere.
 
-If you change the mark, update the SVGs in `public/` and `Logo.astro` together, then run `node scripts/render-brand-assets.mjs` (needs Playwright with Chromium) to regenerate the PNGs.
+- Brand red: `#B83228` (light), `#EE7466` (dark)
+- Type: Sentient (headings) and Switzer (text and UI), both from Fontshare and self-hosted in `public/fonts/`, declared in `src/fonts.css`
+- Motion: anime.js, in three places only: the homepage mark drawing in, the nav logo nudge on hover, and the curriculum arc. All respect reduced motion.
+
+If you change the logo, edit `src/lib/logo.mjs`, then run `node scripts/render-brand-assets.mjs` (needs Playwright with Chromium) to rewrite the SVGs and PNGs in `public/`.
 
 ## Page building blocks
 

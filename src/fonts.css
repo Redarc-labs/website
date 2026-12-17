@@ -1,0 +1,65 @@
+/* Sentient — via fontshare */
+@font-face {
+  font-family: 'Sentient';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/sentient-400-normal-e5b6d832.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Sentient';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/sentient-400-italic-9a0261ad.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Sentient';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/sentient-500-normal-255d0436.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Sentient';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/sentient-500-italic-4c8f8b84.woff2') format('woff2');
+}
+
+/* Switzer — via fontshare */
+@font-face {
+  font-family: 'Switzer';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/switzer-400-normal-4ee6034a.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Switzer';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/switzer-400-italic-6112a7a8.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Switzer';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/switzer-500-normal-8246c541.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Switzer';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/switzer-500-italic-26eb8cbc.woff2') format('woff2');
+}

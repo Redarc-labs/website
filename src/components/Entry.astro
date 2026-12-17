@@ -1,7 +1,6 @@
 ---
 /**
- * Layout for a single markdown entry (curriculum module, cohort, log entry):
- * back link, kicker line, title, summary, meta, tags, optional actions, body.
+ * Layout for one markdown entry (curriculum module, cohort, log entry).
  */
 import Base from '../layouts/Base.astro';
 
@@ -10,9 +9,9 @@ interface Props {
   pageTitle: string;
   summary: string;
   back: { href: string; label: string };
-  /** Red kicker line above the title. */
+  /** Label above the title, e.g. "Module 01 · 90 minutes". */
   kicker?: string;
-  /** Muted mono line under the summary. */
+  /** Label under the summary. */
   meta?: string;
   tags?: string[];
 }
@@ -20,21 +19,19 @@ const { title, pageTitle, summary, back, kicker, meta, tags = [] } = Astro.props
 ---
 <Base title={pageTitle} description={summary}>
   <main>
-    <section class="sec" style="padding-top: 7rem;">
+    <section class="sec" style="padding-top: 8.5rem;">
       <div class="container-site container-article">
-        <a href={back.href} class="back-link">← {back.label}</a>
-        {kicker && <span class="eyebrow">{kicker}</span>}
-        <h1 class="h2" style="margin: 0 0 1rem; line-height: 1.15;">{title}</h1>
-        <p class="summary">{summary}</p>
-        {meta && <p class="meta" style="font-size: 0.6875rem; margin: 0 0 1.25rem;">{meta}</p>}
-        {tags.length > 0 && (
-          <div class="tags" style="margin-bottom: 1.5rem;">
-            {tags.map(t => <span class="tag">{t}</span>)}
-          </div>
+        <a href={back.href} class="back">← {back.label}</a>
+        {kicker && <p class="label label-red" style="margin-bottom: 0.75rem;">{kicker}</p>}
+        <h1 class="h1" style="font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 1.25rem;">{title}</h1>
+        <p class="lead" style="margin-bottom: 1.25rem;">{summary}</p>
+        {(meta || tags.length > 0) && (
+          <p class="label" style="margin-bottom: 1.5rem;">
+            {[meta, tags.length > 0 ? tags.join(', ') : undefined].filter(Boolean).join(' · ')}
+          </p>
         )}
         <slot name="actions" />
-        <hr class="rule" style="margin: 1rem 0 2.5rem;" />
-        <article class="prose">
+        <article class="prose" style="margin-top: 2.5rem;">
           <slot />
         </article>
       </div>

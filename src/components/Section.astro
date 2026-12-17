@@ -1,36 +1,31 @@
 ---
 /**
- * Standard page section: a 220px label column (eyebrow + title) beside the
- * content. Set `first` on the opening section of a page: it clears the fixed
- * nav and renders the title as the page's <h1>.
+ * Standard section: the title in a left column, content on the right.
+ * Sections are separated by a background change, never by rules.
+ * Set `first` on a page's opening section: it clears the nav and makes the
+ * title the page's <h1>.
  */
 interface Props {
   id?: string;
-  eyebrow: string;
   title: string;
+  /** Short line under the title, e.g. a count. */
+  note?: string;
   tone?: 'paper' | 'warm';
   first?: boolean;
   back?: { href: string; label: string };
-  /** Draw a rule under the section. */
-  ruled?: boolean;
 }
-const { id, eyebrow, title, tone = 'paper', first = false, back, ruled = true } = Astro.props;
+const { id, title, note, tone = 'paper', first = false, back } = Astro.props;
 const Title = first ? 'h1' : 'h2';
 ---
-<section
-  id={id}
-  class:list={['sec', { 'sec-first': first, 'sec-warm': tone === 'warm', 'sec-ruled': ruled }]}
->
+<section id={id} class:list={['sec', { 'sec-first': first, 'sec-warm': tone === 'warm' }]}>
   <div class="container-site">
-    <div class="grid lg:grid-cols-[220px_1fr] gap-8 lg:gap-16">
+    <div class="grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-16">
       <div>
-        {back && <a href={back.href} class="back-link">← {back.label}</a>}
-        <span class="eyebrow">{eyebrow}</span>
-        <Title class="h2" style="margin: 0; line-height: 1.2;">{title}</Title>
+        {back && <a href={back.href} class="back">← {back.label}</a>}
+        <Title class="h2">{title}</Title>
+        {note && <p class="label" style="margin-top: 0.75rem;">{note}</p>}
       </div>
-      <div>
-        <slot />
-      </div>
+      <div><slot /></div>
     </div>
   </div>
 </section>
@@ -38,6 +33,5 @@ const Title = first ? 'h1' : 'h2';
 <style>
   section { background: var(--color-paper); }
   .sec-warm { background: var(--color-paper-warm); }
-  .sec-ruled { border-bottom: 1px solid var(--color-rule); }
-  .sec-first { padding-top: 7rem; }
+  .sec-first { padding-top: 8.5rem; }
 </style>

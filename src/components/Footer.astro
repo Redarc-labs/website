@@ -5,7 +5,7 @@ const columns: { title: string; links: [string, string][] }[] = [
   {
     title: 'Work',
     links: [
-      ['Papers', '/#publications'],
+      ['Papers', '/#papers'],
       ['Toxin Feature Hierarchy, ICML 2026', 'https://openreview.net/pdf?id=Nb3y9BzCOi'],
       ['Curriculum', '/curriculum'],
     ],
@@ -21,21 +21,21 @@ const columns: { title: string; links: [string, string][] }[] = [
 const external = (href: string) => href.startsWith('http');
 ---
 <footer class="site-footer">
-  <div class="container-site py-12 md:py-16">
-    <div class="footer-grid">
+  <div class="container-site">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
-        <a href="/" aria-label="Redarc Labs, home" class="footer-brand"><Logo size={30} /></a>
-        <p class="footer-tag">Non-model capabilities.<br />AI safety research · Nonprofit.</p>
+        <a href="/" aria-label="Redarc Labs, home" class="inline-block mb-4"><Logo size={22} /></a>
+        <p class="label" style="max-width: 32ch;">A nonprofit lab studying what deployed AI systems can do that their models cannot.</p>
       </div>
-      {columns.map(col => (
+      {columns.map((col) => (
         <div>
-          <p class="footer-head">{col.title}</p>
+          <p class="label" style="margin-bottom: 0.875rem;">{col.title}</p>
           <ul>
             {col.links.map(([label, href]) => (
               <li>
                 <a
                   href={href}
-                  class="footer-link"
+                  class="link-quiet"
                   target={external(href) ? '_blank' : undefined}
                   rel={external(href) ? 'noopener noreferrer' : undefined}
                 >{label}</a>
@@ -45,59 +45,16 @@ const external = (href: string) => href.startsWith('http');
         </div>
       ))}
     </div>
-    <div class="footer-bottom">
-      <span>© {new Date().getFullYear()} Redarc Labs</span>
-      <a href="/" class="footer-bottom-link">redarclabs.com</a>
-    </div>
+    <p class="label" style="margin-top: 3.5rem;">© {new Date().getFullYear()} Redarc Labs</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    /* The footer is always dark: pin the tokens the logo reads. */
-    --color-ink: #F0F0F0;
-    --color-red: #E55B50;
-    background: var(--color-soot);
-    border-top: 1px solid var(--color-soot-rule);
-    color: rgba(255, 255, 255, 0.45);
+    background: var(--color-paper-warm);
+    border-top: 1px solid var(--color-rule);
+    padding-block: 4rem 2.5rem;
+    color: var(--color-ink-sec);
   }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 3rem;
-    margin-bottom: 3rem;
-  }
-  .footer-brand { display: inline-block; text-decoration: none; margin-bottom: 1rem; }
-  .footer-tag { font-size: 0.8125rem; line-height: 1.6; margin: 0; }
-  .footer-head {
-    font-family: var(--font-mono);
-    font-size: 0.5875rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.3);
-    margin: 0 0 1rem;
-  }
-  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.625rem; }
-  .footer-link {
-    font-size: 0.8125rem;
-    color: rgba(255, 255, 255, 0.5);
-    text-decoration: none;
-    transition: color 120ms ease;
-  }
-  .footer-link:hover { color: rgba(255, 255, 255, 0.9); }
-  .footer-bottom {
-    border-top: 1px solid var(--color-soot-rule);
-    padding-top: 1.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.5875rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.25);
-  }
-  .footer-bottom-link { color: inherit; text-decoration: none; transition: color 120ms ease; }
-  .footer-bottom-link:hover { color: rgba(255, 255, 255, 0.6); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.625rem; font-size: 0.9375rem; }
 </style>

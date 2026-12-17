@@ -53,16 +53,16 @@ const socialDescription = ogDescription ?? description;
     <meta name="twitter:image" content={ogImageURL} />
 
     <link rel="canonical" href={canonicalURL} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/switzer-400-normal-4ee6034a.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/sentient-400-normal-e5b6d832.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)" />
 
     <script is:inline>
+      document.documentElement.classList.add('js');
       (function() {
         try {
           var savedTheme = localStorage.getItem('theme');

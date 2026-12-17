@@ -18,32 +18,28 @@ const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).
   keywords="interpretability workshop, AI safety cohort, mechanistic interpretability training"
 >
   <main>
-    <Section first ruled={false} eyebrow="Workshops" title="Cohorts" back={{ href: '/community', label: 'Community' }}>
-      <p class="lede">
+    <Section first title="Cohorts" back={{ href: '/community', label: 'Community' }}>
+      <p class="lead" style="margin-bottom: 3rem;">
         Each cohort runs the curriculum with a team per concept and a talk at the end. Materials go to participants at the start of each session.
       </p>
 
       {workshops.length === 0 ? (
-        <p class="empty">No cohorts announced yet.</p>
+        <p class="text">No cohorts announced yet.</p>
       ) : (
-        <div class="card-list">
-          {workshops.map(w => (
-            <a href={`/workshops/${w.id}`} class="card">
-              <div class="meta-row" style="margin: 0;">
-                <span class:list={['meta', { 'meta-red': w.data.status === 'upcoming', 'meta-strong': w.data.status === 'upcoming' }]}>
+        <div class="stack-sm">
+          {workshops.map(w => {
+            const meta = [w.data.date ? formatDate(w.data.date) : undefined, w.data.cohort, w.data.format, ...w.data.tags].filter(Boolean);
+            return (
+              <a href={`/workshops/${w.id}`} class="card">
+                <p class:list={['label', { 'label-red': w.data.status === 'upcoming' }]}>
                   {w.data.status === 'upcoming' ? 'Upcoming' : 'Completed'}
-                </span>
-                {w.data.date && <span class="meta meta-strong">{formatDate(w.data.date)}</span>}
-                {w.data.cohort && <span class="meta meta-red">{w.data.cohort}</span>}
-                {w.data.format && <span class="meta">{w.data.format}</span>}
-              </div>
-              <h2 class="h3">{w.data.title}</h2>
-              <p class="body">{w.data.summary}</p>
-              {w.data.tags.length > 0 && (
-                <div class="tags">{w.data.tags.map(tag => <span class="tag">{tag}</span>)}</div>
-              )}
-            </a>
-          ))}
+                </p>
+                <h2 class="h3">{w.data.title}</h2>
+                <p style="color: var(--color-ink-sec); margin: 0;">{w.data.summary}</p>
+                {meta.length > 0 && <p class="label" style="margin-top: 0.5rem;">{meta.join(' · ')}</p>}
+              </a>
+            );
+          })}
         </div>
       )}
     </Section>
