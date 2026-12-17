@@ -3,14 +3,22 @@ import Entry from '../../components/Entry.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const modules = await getCollection('curriculum', ({ data }) => !data.draft);
-  return modules.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const modules = (await getCollection('curriculum', ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  const link = (m?: (typeof modules)[number]) =>
+    m && { href: `/curriculum/${m.id}`, label: `${String(m.data.order).padStart(2, '0')} ${m.data.title}` };
+  return modules.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, total: modules.length, prev: link(modules[i - 1]), next: link(modules[i + 1]) },
+  }));
 }
 
-const { entry } = Astro.props;
+const { entry, total, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
-const kicker = [`Module ${String(d.order).padStart(2, '0')}`, d.duration].filter(Boolean).join(' · ');
+const pad = (n: number) => String(n).padStart(2, '0');
+const kicker = [`Module ${pad(d.order)} of ${pad(total)}`, d.duration].filter(Boolean).join(' · ');
 ---
 <Entry
   pageTitle={`${d.title} · Curriculum · Redarc Labs`}
@@ -20,6 +28,8 @@ const kicker = [`Module ${String(d.order).padStart(2, '0')}`, d.duration].filter
   kicker={kicker}
   meta={d.milestone ? `Milestone · ${d.milestone}` : undefined}
   tags={d.tags}
+  prev={prev}
+  next={next}
 >
   <Content />
 </Entry>

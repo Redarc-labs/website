@@ -178,8 +178,6 @@ const people = [
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/syntaxsavant/' },
     ],
     items: [
-      { label: 'Three NeurIPS 2026 workshop papers', meta: 'Co-first author' },
-      { label: 'Toxin Feature Hierarchy in ESM-2', meta: 'ICML 2026 GenBio Workshop' },
       { label: 'Fairness-Aware Speculative Decoding (FASD)', meta: 'MIT Technology Review cited · 77% bias reduction at 6% latency overhead' },
       { label: 'Fourier Gradient Regularisation (FGR)', meta: 'NeurIPS 2025 · 2× adversarial robustness on ResNet-18' },
       { label: 'Apart Research fellow', meta: 'Under Jason Hoelscher-Obermaier · accepted TAIS Oxford' },
@@ -196,8 +194,6 @@ const people = [
       { label: 'LinkedIn', href: 'https://linkedin.com/in/manan-wadhwa' },
     ],
     items: [
-      { label: 'Three NeurIPS 2026 workshop papers', meta: 'Co-first author' },
-      { label: 'Toxin Feature Hierarchy in ESM-2', meta: 'ICML 2026 GenBio Workshop' },
       { label: 'MARS Research Fellow', meta: 'Cambridge AI Safety Hub' },
       { label: 'Google Summer of Code 2026', meta: 'HumanAI organisation' },
       { label: 'Technical AI Safety Fellow', meta: 'AI Safety Initiative, Georgia Tech' },
@@ -220,7 +216,7 @@ const collaborators = [
   ogDescription="What a deployed system can do that its model cannot."
   keywords="non-model capabilities, AI control, model organisms, interpretability evaluation, AI safety"
 >
-  <main>
+  <main id="main">
     <!-- Hero: one statement, one action, one fact. -->
     <section id="home" class="hero">
       <div class="container-site">
@@ -234,7 +230,7 @@ const collaborators = [
             </p>
             <div class="flex flex-wrap items-center gap-x-7 gap-y-4" style="margin-bottom: 2.5rem;">
               <a href="#papers" class="btn">Read the papers</a>
-              <a href="/community" class="link">Teaching and cohorts</a>
+              <a href="/community" class="link">Teaching</a>
             </div>
             <p class="label">Three papers at NeurIPS 2026 workshops, one under review and one preprint.</p>
           </div>
@@ -267,7 +263,7 @@ const collaborators = [
       <ol class="stack-sm" style="list-style: none; margin: 0; padding: 0;">
         {claims.map((c) => (
           <li class="claim">
-            <h3 class="h3" style="margin-bottom: 0.5rem;">{c.claim}</h3>
+            <h3 class="claim-t">{c.claim}</h3>
             <p class="text" style="margin-bottom: 0.5rem;">{c.evidence}</p>
             <p class="label">
               {c.direction
@@ -301,7 +297,7 @@ const collaborators = [
         ))}
       </div>
 
-      <h3 class="h3" style="margin: 4.5rem 0 1.5rem;">Earlier work</h3>
+      <h3 class="sub" style="margin: 4.5rem 0 1.5rem;">Earlier work</h3>
       <ul class="stack-sm" style="list-style: none; margin: 0; padding: 0;">
         {earlier.map((p) => (
           <li>
@@ -327,6 +323,9 @@ const collaborators = [
 
     <!-- Team -->
     <Section id="team" tone="warm" title="Founders">
+      <p class="text" style="margin-bottom: 3rem;">
+        Both founders are co-first authors on the three NeurIPS 2026 workshop papers and on Toxin Feature Hierarchy in ESM-2.
+      </p>
       <div class="grid gap-14 md:grid-cols-2">
         {people.map((p) => (
           <div>
@@ -353,7 +352,7 @@ const collaborators = [
           </div>
         ))}
       </div>
-      <h3 class="h3" style="margin: 4rem 0 0.75rem;">Collaborators</h3>
+      <h3 class="sub" style="margin: 4rem 0 0.75rem;">Collaborators</h3>
       <p class="text">
         {collaborators.join(', ')}. Co-authors on the two papers that came out of the first cohort.
       </p>
@@ -386,6 +385,10 @@ const collaborators = [
   @media (width >= 768px) { .hero { min-height: min(100svh, 820px); display: flex; align-items: center; padding: 8rem 0 5rem; } }
   .hero > .container-site { width: 100%; }
   .focus { background: var(--color-paper-warm); }
+  /* Thesis claims read as statements, not as titles. */
+  .claim-t { font-weight: 400; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+  /* Sub-headings inside a section: small, sans, set off by a rule. */
+  .sub { font-family: var(--font-sans); font-size: 1rem; font-weight: 500; padding-top: 1.5rem; border-top: 1px solid var(--color-rule); }
   .paper { scroll-margin-top: 6rem; }
   .paper:target h3 { color: var(--color-red); }
   /* Until the intro runs, keep the mark hidden; reveal anyway after 2 s if JS never arrives. */

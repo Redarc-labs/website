@@ -26,8 +26,8 @@ const segments = modules.map((m, i) => {
   ogDescription="Eight sessions of hands-on interpretability, each one code against a live model."
   keywords="interpretability curriculum, mechanistic interpretability course, AI safety syllabus, activation patching, probes"
 >
-  <main>
-    <Section first title="Curriculum" back={{ href: '/community', label: 'Community' }}>
+  <main id="main">
+    <Section first title="Curriculum" back={{ href: '/community', label: 'Teaching' }}>
       <p class="lead" style="margin-bottom: 2.5rem;">
         Eight sessions, each one code against a live model. There is no interpretability library in the stack: hooks are written by hand so everything runs unchanged in a work repository afterwards. The rule stated in week one and repeated weekly is that a rigorous investigation with a careful negative result is a success.
       </p>
@@ -59,6 +59,9 @@ const segments = modules.map((m, i) => {
               );
             })}
           </ol>
+          <p class="text" style="margin-top: 3rem;">
+            The curriculum runs with cohorts. <a class="link" href="mailto:hello@redarclabs.com?subject=Next%20cohort">Ask about the next cohort</a>
+          </p>
         </>
       )}
     </Section>
@@ -67,6 +70,7 @@ const segments = modules.map((m, i) => {
 
 <style>
   .course-arc { display: block; width: min(100%, 280px); height: auto; margin: 0 0 2.5rem; }
+  @media (width < 768px) { .course-arc { width: 160px; margin-bottom: 1.5rem; } }
   .course-arc path { stroke: var(--color-ink); transition: stroke 160ms ease; }
   .course-arc path.on { stroke: var(--color-red); }
 

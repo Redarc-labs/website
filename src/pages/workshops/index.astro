@@ -13,26 +13,27 @@ const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).
 });
 ---
 <Base
-  title="Workshops · Redarc Labs"
+  title="Cohorts · Redarc Labs"
   description="Cohorts that run the eight-session model internals curriculum: what each cohort did, and what came out of it."
   ogDescription="Cohorts running the eight-session model internals curriculum."
   keywords="interpretability workshop, AI safety cohort, mechanistic interpretability training"
 >
-  <main>
-    <Section first title="Cohorts" back={{ href: '/community', label: 'Community' }}>
+  <main id="main">
+    <Section first title="Cohorts" back={{ href: '/community', label: 'Teaching' }}>
       <div class="flex items-end justify-between flex-wrap gap-8" style="margin-bottom: 3rem;">
         <p class="lead" style="max-width: 46ch; margin: 0;">
           Each cohort runs the curriculum with a team per concept and a talk at the end. Materials go to participants at the start of each session.
         </p>
         <Stray pose="cheer" size={80} />
       </div>
+      <p style="margin: -1.5rem 0 3rem;"><a class="btn" href="mailto:hello@redarclabs.com?subject=Next%20cohort">Ask about the next cohort</a></p>
 
       {workshops.length === 0 ? (
         <p class="text">No cohorts announced yet.</p>
       ) : (
         <div class="stack-sm">
           {workshops.map(w => {
-            const meta = [w.data.date ? formatDate(w.data.date) : undefined, w.data.cohort, w.data.format, ...w.data.tags].filter(Boolean);
+            const meta = [w.data.date ? formatDate(w.data.date) : undefined, w.data.format].filter(Boolean);
             return (
               <a href={`/workshops/${w.id}`} class="card">
                 <p class:list={['label', { 'label-red': w.data.status === 'upcoming' }]}>

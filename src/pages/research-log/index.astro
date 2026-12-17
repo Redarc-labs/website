@@ -15,8 +15,8 @@ const entries = (await getCollection('researchLog', ({ data }) => !data.draft)).
   ogDescription="Weekly notes from the current cohort."
   keywords="AI safety research log, interpretability weekly notes, research community"
 >
-  <main>
-    <Section first title="Weekly notes" back={{ href: '/community', label: 'Community' }}>
+  <main id="main">
+    <Section first title="Research log" back={{ href: '/community', label: 'Teaching' }}>
       <p class="lead" style="margin-bottom: 3rem;">
         Notes from each session of the current cohort, newest first. Negative results go in too.
       </p>
