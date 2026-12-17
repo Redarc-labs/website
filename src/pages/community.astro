@@ -11,45 +11,45 @@ const [talks, workshops, curriculum, researchLog] = await Promise.all([
   getCollection('researchLog', ({ data }) => !data.draft),
 ]);
 
+const modules = curriculum.sort((a, b) => a.data.order - b.data.order);
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const cards = [
-  {
-    href: '/curriculum',
-    title: 'Eight sessions',
-    desc: 'Code against a live model every week, hooks written by hand, a talk at the end.',
-    count: `${curriculum.length} module${curriculum.length === 1 ? '' : 's'}`,
-  },
   {
     href: '/workshops',
     title: 'Cohorts',
     desc: 'Who ran the curriculum, and what came out of it.',
-    count: `${workshops.length} cohort${workshops.length === 1 ? '' : 's'}`,
+    count: plural(workshops.length, 'cohort', 'cohorts'),
   },
   {
     href: '/talks',
     title: 'Talks',
     desc: 'On getting started in AI safety research, and on what the lab studies.',
-    count: `${talks.length} talk${talks.length === 1 ? '' : 's'}`,
+    count: plural(talks.length, 'talk', 'talks'),
   },
   {
     href: '/research-log',
-    title: 'Weekly notes',
+    title: 'Research log',
     desc: 'What the current cohort tried each week, including what did not work.',
-    count: researchLog.length === 0 ? 'Posted during a cohort' : `${researchLog.length} ${researchLog.length === 1 ? 'entry' : 'entries'}`,
+    count: researchLog.length === 0 ? 'Posted during a cohort' : plural(researchLog.length, 'entry', 'entries'),
   },
 ];
+const nextCohort = 'mailto:hello@redarclabs.com?subject=Next%20cohort';
 ---
 <Base
-  title="Community · Redarc Labs"
-  description="Redarc Labs teaches an eight-session interpretability curriculum and runs it with cohorts. The first cohort's projects became two NeurIPS 2026 workshop submissions."
+  title="Teaching · Redarc Labs"
+  description="Redarc Labs teaches an eight-session interpretability curriculum and runs it with cohorts. Two projects from the first cohort became papers, one at a NeurIPS 2026 workshop and one on arXiv."
   ogDescription="An eight-session interpretability curriculum, run with cohorts."
   keywords="interpretability curriculum, AI safety cohort, mechanistic interpretability teaching"
 >
-  <main>
-    <Section first title="Community">
+  <main id="main">
+    <Section first title="Teaching">
       <div class="intro">
-        <p class="lead" style="max-width: 46ch; margin: 0;">
-          The lab teaches an eight-session curriculum and runs it with cohorts. Two projects from the first cohort are now under review at NeurIPS 2026 workshops, with the participants as authors.
+        <div>
+        <p class="lead" style="max-width: 46ch; margin: 0 0 2rem;">
+          The lab teaches an eight-session curriculum and runs it with cohorts. Two projects from the first cohort became papers with the participants as authors: one at a NeurIPS 2026 workshop, one on arXiv.
         </p>
+        <a class="btn" href={nextCohort}>Ask about the next cohort</a>
+        </div>
         <div class="intro-stray"><Stray pose="wave" size={88} /></div>
       </div>
     </Section>
@@ -57,6 +57,13 @@ const cards = [
     <section class="sec sec-warm-bg">
       <div class="container-site">
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="/curriculum" class="card card-feature">
+            <h2 class="h3">Curriculum</h2>
+            <p style="color: var(--color-ink-sec); margin: 0 0 1rem;">Eight sessions. Code against a live model every week, hooks written by hand, a talk at the end.</p>
+            <ol class="feature-list">
+              {modules.map((m) => <li><span class="feature-n">{String(m.data.order).padStart(2, '0')}</span> {m.data.title}</li>)}
+            </ol>
+          </a>
           {cards.map(c => (
             <a href={c.href} class="card">
               <h2 class="h3">{c.title}</h2>
@@ -74,6 +81,17 @@ const cards = [
   .sec-warm-bg { background: var(--color-paper-warm); }
   .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5rem; flex-wrap: wrap; }
   .intro-stray { flex: none; }
+  @media (width < 640px) {
+    .intro { flex-wrap: nowrap; align-items: flex-start; gap: 1rem; }
+    .intro-stray :global(.stray) { height: 48px; width: auto; }
+  }
+  .card-feature { grid-row: span 2; }
+  @media (width >= 640px) { .card-feature { grid-column: span 2; } }
+  @media (width >= 1024px) { .card-feature { grid-column: span 2; grid-row: span 1; } }
+  .feature-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.375rem; columns: 2; }
+  @media (width >= 640px) { .feature-list { display: block; column-gap: 1.5rem; } .feature-list li { margin-bottom: 0.375rem; break-inside: avoid; } }
+  .feature-list li { font-size: 0.9375rem; color: var(--color-ink); }
+  .feature-n { font-family: var(--font-serif); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; margin-right: 0.25rem; }
 </style>
 
 <script>

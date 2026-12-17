@@ -11,22 +11,18 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
-const meta = [
-  d.status === 'upcoming' ? 'Upcoming' : 'Completed',
-  d.date ? formatDate(d.date) : undefined,
-  d.cohort,
-  d.format,
-  d.location,
-].filter(Boolean).join(' · ');
+const kicker = [d.status === 'upcoming' ? 'Upcoming' : 'Completed', d.date ? formatDate(d.date) : undefined]
+  .filter(Boolean).join(' · ');
+const meta = [d.format, d.location].filter(Boolean).join(' · ') || undefined;
 ---
 <Entry
-  pageTitle={`${d.title} · Workshops · Redarc Labs`}
+  pageTitle={`${d.title} · Cohorts · Redarc Labs`}
   title={d.title}
   summary={d.summary}
-  back={{ href: '/workshops', label: 'Workshops' }}
-  kicker="Cohort"
+  back={{ href: '/workshops', label: 'Cohorts' }}
+  kicker={kicker}
+  kickerRed={d.status === 'upcoming'}
   meta={meta}
-  tags={d.tags}
 >
   {d.materials && (
     <a slot="actions" href={d.materials} target="_blank" rel="noopener noreferrer" class="link" style="display: inline-block; margin-bottom: 1.5rem;">

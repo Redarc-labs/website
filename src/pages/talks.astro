@@ -16,8 +16,8 @@ const talks = (await getCollection('talks', ({ data }) => !data.draft)).sort((a,
   ogDescription="Talks from Redarc Labs."
   keywords="AI safety talks, interpretability lectures, technical AI safety introduction"
 >
-  <main>
-    <Section first title="Talks" back={{ href: '/community', label: 'Community' }}>
+  <main id="main">
+    <Section first title="Talks" back={{ href: '/community', label: 'Teaching' }}>
       <p class="lead" style="margin-bottom: 3rem;">Talks given by the lab.</p>
 
       {talks.length === 0 ? (

@@ -14,15 +14,20 @@ interface Props {
   /** Label under the summary. */
   meta?: string;
   tags?: string[];
+  /** Red kicker only for something that needs attention (e.g. "Upcoming"). */
+  kickerRed?: boolean;
+  /** Previous / next entry in a sequence, e.g. curriculum modules. */
+  prev?: { href: string; label: string };
+  next?: { href: string; label: string };
 }
-const { title, pageTitle, summary, back, kicker, meta, tags = [] } = Astro.props;
+const { title, pageTitle, summary, back, kicker, kickerRed = false, meta, tags = [], prev, next } = Astro.props;
 ---
 <Base title={pageTitle} description={summary}>
-  <main>
+  <main id="main">
     <section class="sec" style="padding-top: 8.5rem;">
       <div class="container-site container-article">
         <a href={back.href} class="back">← {back.label}</a>
-        {kicker && <p class="label label-red" style="margin-bottom: 0.75rem;">{kicker}</p>}
+        {kicker && <p class:list={['label', { 'label-red': kickerRed }]} style="margin-bottom: 0.75rem;">{kicker}</p>}
         <h1 class="h1" style="font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 1.25rem;">{title}</h1>
         <p class="lead" style="margin-bottom: 1.25rem;">{summary}</p>
         {(meta || tags.length > 0) && (
@@ -34,7 +39,24 @@ const { title, pageTitle, summary, back, kicker, meta, tags = [] } = Astro.props
         <article class="prose" style="margin-top: 2.5rem;">
           <slot />
         </article>
+        {(prev || next) && (
+          <nav class="pager" aria-label="Sequence">
+            {prev ? <a class="pager-a" href={prev.href} rel="prev"><span class="label">Previous</span><span class="pager-t">{prev.label}</span></a> : <span />}
+            {next && <a class="pager-a pager-next" href={next.href} rel="next"><span class="label">Next</span><span class="pager-t">{next.label}</span></a>}
+          </nav>
+        )}
       </div>
     </section>
   </main>
 </Base>
+
+<style>
+  .pager {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--color-rule);
+  }
+  .pager-a { display: grid; gap: 0.25rem; padding: 0.75rem 0; text-decoration: none; color: var(--color-ink); }
+  .pager-next { text-align: right; }
+  .pager-t { font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.3; transition: color 120ms ease; }
+  .pager-a:hover .pager-t { color: var(--color-red); }
+</style>
