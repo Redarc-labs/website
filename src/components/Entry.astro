@@ -1,0 +1,43 @@
+---
+/**
+ * Layout for a single markdown entry (curriculum module, cohort, log entry):
+ * back link, kicker line, title, summary, meta, tags, optional actions, body.
+ */
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  title: string;
+  pageTitle: string;
+  summary: string;
+  back: { href: string; label: string };
+  /** Red kicker line above the title. */
+  kicker?: string;
+  /** Muted mono line under the summary. */
+  meta?: string;
+  tags?: string[];
+}
+const { title, pageTitle, summary, back, kicker, meta, tags = [] } = Astro.props;
+---
+<Base title={pageTitle} description={summary}>
+  <main>
+    <section class="sec" style="padding-top: 7rem;">
+      <div class="container-site container-article">
+        <a href={back.href} class="back-link">← {back.label}</a>
+        {kicker && <span class="eyebrow">{kicker}</span>}
+        <h1 class="h2" style="margin: 0 0 1rem; line-height: 1.15;">{title}</h1>
+        <p class="summary">{summary}</p>
+        {meta && <p class="meta" style="font-size: 0.6875rem; margin: 0 0 1.25rem;">{meta}</p>}
+        {tags.length > 0 && (
+          <div class="tags" style="margin-bottom: 1.5rem;">
+            {tags.map(t => <span class="tag">{t}</span>)}
+          </div>
+        )}
+        <slot name="actions" />
+        <hr class="rule" style="margin: 1rem 0 2.5rem;" />
+        <article class="prose">
+          <slot />
+        </article>
+      </div>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,46 @@
+---
+/**
+ * Redarc Labs mark + wordmark.
+ *
+ * The mark: an open red arc (the "red arc") around a triangle with a central
+ * point, a reduced form of the original yantra. Drawn on a 32-unit grid.
+ * Colours come from CSS: the triangle uses `currentColor`, the arc and point
+ * use `--color-red`, so the logo follows light/dark themes with no filters.
+ */
+interface Props {
+  /** Mark height in px. The wordmark scales with it. */
+  size?: number;
+  /** Show "Redarc Labs" next to the mark. */
+  wordmark?: boolean;
+  class?: string;
+}
+const { size = 26, wordmark = true, class: cls = '' } = Astro.props;
+---
+<span class:list={['logo', cls]} style={`--logo-size: ${size}px;`}>
+  <svg class="logo-mark" viewBox="0 0 32 32" width={size} height={size} fill="none" aria-hidden="true">
+    <path d="M16 3.5a12.5 12.5 0 1 1-10.83 6.25" stroke="var(--color-red)" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M16 9l6.5 11.5h-13z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+    <circle cx="16" cy="16.5" r="1.6" fill="var(--color-red)" />
+  </svg>
+  {wordmark && (
+    <span class="logo-word">Redarc <span class="logo-labs">Labs</span></span>
+  )}
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--logo-size) * 0.32);
+    color: var(--color-ink);
+    line-height: 1;
+  }
+  .logo-mark { display: block; flex-shrink: 0; }
+  .logo-word {
+    font-size: calc(var(--logo-size) * 0.66);
+    font-weight: 620;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+  .logo-labs { font-weight: 420; opacity: 0.55; }
+</style>

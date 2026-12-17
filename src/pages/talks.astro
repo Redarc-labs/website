@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Arrow from '../components/Arrow.astro';
 import { getCollection, render } from 'astro:content';
 import { formatDate } from '../lib/date';
 
@@ -8,9 +10,6 @@ const talks = (await getCollection('talks', ({ data }) => !data.draft)).sort((a,
   if (a.data.order !== b.data.order) return a.data.order - b.data.order;
   return (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0);
 });
-
-const linkStyle =
-  'font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-rule-strong); padding-bottom: 1px; transition: border-color 120ms;';
 ---
 <Base
   title="Talks · Redarc Labs"
@@ -19,67 +18,38 @@ const linkStyle =
   keywords="AI safety talks, interpretability lectures, technical AI safety introduction"
 >
   <main>
-    <section class="sec" style="padding-top: 7rem;">
-      <div class="container-site">
-        <div class="grid lg:grid-cols-[220px_1fr] gap-8 lg:gap-16">
-          <div style="padding-top: 0.125rem;">
-            <a href="/community" class="nav-a" style="font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; display: inline-block; margin-bottom: 0.875rem;">← Community</a>
-            <span class="eyebrow">Talks</span>
-            <h2 class="h2" style="margin: 0; line-height: 1.2;">Talks</h2>
-          </div>
-          <div>
-            <p style="font-size: 0.9375rem; color: var(--color-ink-sec); line-height: 1.7; max-width: 58ch; margin: 0 0 2.5rem 0;">
-              Talks given by the lab.
-            </p>
+    <Section first ruled={false} eyebrow="Talks" title="Talks" back={{ href: '/community', label: 'Community' }}>
+      <p class="lede">Talks given by the lab.</p>
 
-            {talks.length === 0 ? (
-              <p style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-ink-muted);">No talks published yet.</p>
-            ) : (
-              talks.map(async (t, i) => {
-                const { Content } = await render(t);
-                const meta = [
-                  t.data.date ? formatDate(t.data.date) : undefined,
-                  t.data.venue,
-                  t.data.location,
-                ].filter(Boolean);
-                return (
-                <div style={`padding-block: 1.75rem; border-top: 1px solid var(--color-rule); ${i === talks.length - 1 ? 'border-bottom: 1px solid var(--color-rule);' : ''}`}>
-                  {meta.length > 0 && (
-                    <div style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-muted); margin-bottom: 0.375rem; display: flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap;">
-                      {meta.join(' · ')}
-                    </div>
-                  )}
-                  <h3 class="h3" style="font-size: 1.05rem; margin-bottom: 0.3rem;">{t.data.title}</h3>
-                  {t.data.speaker && (
-                    <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-muted); margin-bottom: 0.625rem;">{t.data.speaker}</p>
-                  )}
-                  <div class="prose" style="font-size: 0.8125rem; color: var(--color-ink-sec); line-height: 1.6; margin-bottom: 0.75rem;">
-                    <Content />
-                  </div>
-                  {t.data.tags.length > 0 && (
-                    <div class="flex flex-wrap gap-2" style="margin-bottom: 0.875rem;">
-                      {t.data.tags.map(tag => <span class="tag">{tag}</span>)}
-                    </div>
-                  )}
-                  <div class="flex flex-wrap gap-4">
-                    {t.data.slides && (
-                      <a href={t.data.slides} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 link-paper" style={linkStyle}>
-                        Slides <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12L12 2M12 2H5M12 2v7" /></svg>
-                      </a>
-                    )}
-                    {t.data.video && (
-                      <a href={t.data.video} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 link-paper" style={linkStyle}>
-                        Recording <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12L12 2M12 2H5M12 2v7" /></svg>
-                      </a>
-                    )}
-                  </div>
+      {talks.length === 0 ? (
+        <p class="empty">No talks published yet.</p>
+      ) : (
+        <div class="ruled">
+          {talks.map(async t => {
+            const { Content } = await render(t);
+            const meta = [t.data.date ? formatDate(t.data.date) : undefined, t.data.venue, t.data.location].filter(Boolean);
+            return (
+              <article style="padding-block: 1.75rem;">
+                {meta.length > 0 && <p class="meta" style="margin: 0 0 0.375rem;">{meta.join(' · ')}</p>}
+                <h2 class="h3" style="font-size: 1.05rem; margin-bottom: 0.3rem;">{t.data.title}</h2>
+                {t.data.speaker && <p class="byline">{t.data.speaker}</p>}
+                <div class="prose" style="font-size: 0.8125rem; line-height: 1.6; margin-bottom: 0.75rem;">
+                  <Content />
                 </div>
-                );
-              })
-            )}
-          </div>
+                {t.data.tags.length > 0 && (
+                  <div class="tags" style="margin-bottom: 0.875rem;">{t.data.tags.map(tag => <span class="tag">{tag}</span>)}</div>
+                )}
+                {(t.data.slides || t.data.video) && (
+                  <div class="flex flex-wrap gap-4">
+                    {t.data.slides && <a href={t.data.slides} target="_blank" rel="noopener noreferrer" class="arrow-link">Slides <Arrow kind="out" /></a>}
+                    {t.data.video && <a href={t.data.video} target="_blank" rel="noopener noreferrer" class="arrow-link">Recording <Arrow kind="out" /></a>}
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
-      </div>
-    </section>
+      )}
+    </Section>
   </main>
 </Base>

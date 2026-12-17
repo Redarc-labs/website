@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import Arrow from '../../components/Arrow.astro';
 import { getCollection } from 'astro:content';
 
 const modules = (await getCollection('curriculum', ({ data }) => !data.draft)).sort(
@@ -13,49 +15,36 @@ const modules = (await getCollection('curriculum', ({ data }) => !data.draft)).s
   keywords="interpretability curriculum, mechanistic interpretability course, AI safety syllabus, activation patching, probes"
 >
   <main>
-    <section class="sec" style="padding-top: 7rem;">
-      <div class="container-site">
-        <div class="grid lg:grid-cols-[220px_1fr] gap-8 lg:gap-16">
-          <div style="padding-top: 0.125rem;">
-            <a href="/community" class="nav-a" style="font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; display: inline-block; margin-bottom: 0.875rem;">← Community</a>
-            <span class="eyebrow">Curriculum</span>
-            <h2 class="h2" style="margin: 0; line-height: 1.2;">Curriculum</h2>
-          </div>
-          <div>
-            <p style="font-size: 0.9375rem; color: var(--color-ink-sec); line-height: 1.7; max-width: 58ch; margin: 0 0 2.5rem 0;">
-              Eight sessions, each one code against a live model. There is no interpretability library in the stack: hooks are written by hand so everything runs unchanged in a work repository afterwards. The rule stated in week one and repeated weekly is that a rigorous investigation with a careful negative result is a success.
-            </p>
+    <Section first ruled={false} eyebrow="Curriculum" title="Curriculum" back={{ href: '/community', label: 'Community' }}>
+      <p class="lede">
+        Eight sessions, each one code against a live model. There is no interpretability library in the stack: hooks are written by hand so everything runs unchanged in a work repository afterwards. The rule stated in week one and repeated weekly is that a rigorous investigation with a careful negative result is a success.
+      </p>
 
-            {modules.length === 0 ? (
-              <p style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-ink-muted);">No modules published yet.</p>
-            ) : (
-              modules.map((m, i) => (
-                <a href={`/curriculum/${m.id}`} class="repo-row" style={`margin-bottom: ${i === modules.length - 1 ? '0' : '0.75rem'};`}>
-                  <span style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 600; color: var(--color-ink-faint); line-height: 1.2; min-width: 2ch;">{String(m.data.order).padStart(2, '0')}</span>
-                  <div style="flex: 1;">
-                    <div style="display: flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.3rem;">
-                      <h3 class="h3" style="font-size: 1rem;">{m.data.title}</h3>
-                      {m.data.duration && (
-                        <span style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-ink-muted); letter-spacing: 0.04em; text-transform: uppercase;">{m.data.duration}</span>
-                      )}
-                    </div>
-                    <p style="font-size: 0.875rem; color: var(--color-ink-sec); line-height: 1.6; margin: 0 0 0.625rem 0;">{m.data.summary}</p>
-                    {m.data.milestone && (
-                      <p style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-muted); letter-spacing: 0.04em; margin: 0.25rem 0 0 0;">Milestone · {m.data.milestone}</p>
-                    )}
-                    {m.data.tags.length > 0 && (
-                      <div class="flex flex-wrap gap-2">
-                        {m.data.tags.map(tag => <span class="tag">{tag}</span>)}
-                      </div>
-                    )}
-                  </div>
-                  <svg class="repo-icon w-4 h-4" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--color-ink-faint); flex-shrink: 0; margin-top: 0.25rem; transition: color 120ms;"><path stroke-linecap="round" stroke-linejoin="round" d="M2 7h10M8 3l4 4-4 4" /></svg>
-                </a>
-              ))
-            )}
-          </div>
+      {modules.length === 0 ? (
+        <p class="empty">No modules published yet.</p>
+      ) : (
+        <div class="card-list">
+          {modules.map(m => (
+            <a href={`/curriculum/${m.id}`} class="repo-row">
+              <span style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 600; color: var(--color-ink-faint); line-height: 1.2; min-width: 2ch;">{String(m.data.order).padStart(2, '0')}</span>
+              <div style="flex: 1;">
+                <div class="meta-row" style="margin-bottom: 0.3rem;">
+                  <h2 class="h3">{m.data.title}</h2>
+                  {m.data.duration && <span class="meta">{m.data.duration}</span>}
+                </div>
+                <p class="body" style="margin-bottom: 0.625rem;">{m.data.summary}</p>
+                {m.data.milestone && (
+                  <p class="meta" style="text-transform: none; letter-spacing: 0.04em; margin: 0 0 0.625rem;">Milestone · {m.data.milestone}</p>
+                )}
+                {m.data.tags.length > 0 && (
+                  <div class="tags">{m.data.tags.map(tag => <span class="tag">{tag}</span>)}</div>
+                )}
+              </div>
+              <Arrow class="repo-icon w-4 h-4" />
+            </a>
+          ))}
         </div>
-      </div>
-    </section>
+      )}
+    </Section>
   </main>
 </Base>
