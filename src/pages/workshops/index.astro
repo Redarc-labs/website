@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
+import Stray from '../../components/Stray.astro';
 import { getCollection } from 'astro:content';
 import { formatDate } from '../../lib/date';
 
@@ -19,9 +20,12 @@ const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).
 >
   <main>
     <Section first title="Cohorts" back={{ href: '/community', label: 'Community' }}>
-      <p class="lead" style="margin-bottom: 3rem;">
-        Each cohort runs the curriculum with a team per concept and a talk at the end. Materials go to participants at the start of each session.
-      </p>
+      <div class="flex items-end justify-between flex-wrap gap-8" style="margin-bottom: 3rem;">
+        <p class="lead" style="max-width: 46ch; margin: 0;">
+          Each cohort runs the curriculum with a team per concept and a talk at the end. Materials go to participants at the start of each session.
+        </p>
+        <Stray pose="cheer" size={80} />
+      </div>
 
       {workshops.length === 0 ? (
         <p class="text">No cohorts announced yet.</p>

@@ -1,0 +1,6 @@
+{
+  // Serve dist/404.html for unknown paths instead of an empty 404.
+  "assets": { "not_found_handling": "404-page" },
+  // Kept from the adapter default, which a user config replaces.
+  "observability": { "enabled": true }
+}

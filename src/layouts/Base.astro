@@ -12,6 +12,8 @@ interface Props {
   ogImage?: string;
   /** Override the auto-computed canonical (defaults to site + current path). */
   canonical?: string;
+  /** Keep this page out of search results (e.g. the 404 page). */
+  noindex?: boolean;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
   keywords,
   ogImage,
   canonical,
+  noindex = false,
 } = Astro.props;
 
 // Astro.site is set in astro.config.mjs → canonical/OG URLs are absolute.
@@ -34,6 +37,7 @@ const socialDescription = ogDescription ?? description;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     {keywords && <meta name="keywords" content={keywords} />}
 
