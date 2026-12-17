@@ -12,18 +12,18 @@ Two hours, in two halves. First half, laptops closed. Each team projects its bes
 
 Second half, you rebuild the figure the room attacked. The house spec is broadly what a reviewer expects: an interval on every estimate, the control on the plot rather than in the text, direct labels at the line ends, a title that states the finding and carries the sample size. Then you make it harder to attack by triangulating: the same measurement across seeds, then across a second model.
 
-### What you will do
+## What you will do
 
 - Present your figure and take notes on every question you could not answer.
 - Rebuild it against the checklist, literally.
 - Wrap your measurement in a function of the seed and make sure the seed reaches everything random in it.
 - Re-run on a second model. Everything you wrote in weeks one to five is already model-agnostic.
 
-### What you leave with
+## What you leave with
 
 - The figure that becomes Figure 1 of your write-up.
 - An interval on your main result, and a second model that either agrees or does not.
 
-### Materials
+## Materials
 
 Notebooks and slides are released to each cohort at the start of the session.

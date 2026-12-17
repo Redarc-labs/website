@@ -12,7 +12,7 @@ A probe is the simplest thing it could be: the residual stream at one layer as a
 
 The second half is about what the probe direction is. A probe tells you the information is decodable along a direction. Week two gave you a way to ask whether the model uses that direction. You put the two together and test whether the probe direction is causal, which is the reason probes are taught in week five rather than week two.
 
-### What you will do
+## What you will do
 
 - Split before fitting, with a fixed seed, so two teams can compare.
 - Train a probe at every layer and plot accuracy through the stack.
@@ -20,11 +20,11 @@ The second half is about what the probe direction is. A probe tells you the info
 - Project activations to two dimensions and write the caption every PCA plot needs.
 - Steer along the probe direction and measure whether behaviour moves.
 
-### What you leave with
+## What you leave with
 
 - A probe for your concept with a control-task baseline on the same plot.
 - A causal test of the probe direction, positive or negative.
 
-### Materials
+## Materials
 
 Notebooks and slides are released to each cohort at the start of the session.
