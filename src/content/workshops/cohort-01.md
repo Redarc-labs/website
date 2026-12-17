@@ -26,5 +26,5 @@ The first cohort ran the full curriculum remotely: eight sessions, each one code
 
 Two team projects continued past week eight and are now under review at NeurIPS 2026 workshops, with the participants as authors.
 
-- [Does a Language Model Say "I Don't Know" Because It Lacks the Fact, or Because the Entity Is Obscure?](https://arxiv.org/abs/2612.26014). Sheryl Mehta, Shagun Chadha, and Kanika Singhal, co-first authors, with Manan Wadhwa and Shivam Dubey.
+- [Does a Language Model Say "I Don't Know" Because It Lacks the Fact, or Because the Entity Is Obscure?](https://arxiv.org/abs/2612.26014). Sheryl Mehta and Shagun Chadha, co-first authors, with Shivam Dubey and Manan Wadhwa.
 - [Steered Affect Moves a Partner Agent's Activations, and the Logistic Probe That Reads It Returns a Tie-Break, Not an Estimate](/#steered-affect). Debojeet Ghosh, Shreyansh Kumar, and Ayushman Garg, with Manan Wadhwa and Shivam Dubey, co-first authors.
