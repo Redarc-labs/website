@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 40" width="196" height="40" role="img" aria-label="Redarc Labs">
-  <title>Redarc Labs</title>
-  <g transform="translate(4 4)" fill="none">
-    <path d="M16 3.5a12.5 12.5 0 1 1-10.83 6.25" stroke="#B83228" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M16 9l6.5 11.5h-13z" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
-    <circle cx="16" cy="16.5" r="1.6" fill="#B83228"/>
-  </g>
-  <text x="46" y="27" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" letter-spacing="-0.7" fill="#111111"><tspan font-weight="620">Redarc</tspan><tspan font-weight="420" fill-opacity="0.55"> Labs</tspan></text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 915.8 178" fill="none"><g transform="translate(0 4.45) scale(1.2811) translate(-22 -50)" stroke-width="28"><path d="M38 182A90 90 0 0 1 92.83 99.15" stroke="#1A1918"/><path d="M163.17 99.15A90 90 0 0 1 218 182" stroke="#1A1918"/><path d="M94.67 72.98A114 114 0 0 1 161.33 72.98" stroke="#B83228"/></g><g transform="translate(342.78 -32)" stroke-width="16"><path d="M16 200V100" stroke="#1A1918"/><path d="M16 144A36 36 0 0 1 52 108" stroke="#1A1918"/><path d="M72 150H158A43 43 0 1 0 148.88 176.47" stroke="#1A1918"/><path d="M190 150A43 43 0 1 0 276 150A43 43 0 1 0 190 150" stroke="#1A1918"/><path d="M276 40V200" stroke="#1A1918"/><path d="M308 150A43 43 0 1 0 394 150A43 43 0 1 0 308 150" stroke="#1A1918"/><path d="M394 100V200" stroke="#1A1918"/><path d="M426 200V100" stroke="#1A1918"/><path d="M426 144A36 36 0 0 1 462 108" stroke="#1A1918"/><path d="M556.96 121.23A43 43 0 1 0 556.96 178.77" stroke="#1A1918"/></g></svg>

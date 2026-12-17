@@ -1,6 +1,5 @@
 ---
 import Entry from '../../components/Entry.astro';
-import Arrow from '../../components/Arrow.astro';
 import { getCollection, render } from 'astro:content';
 import { formatDate } from '../../lib/date';
 
@@ -30,8 +29,8 @@ const meta = [
   tags={d.tags}
 >
   {d.materials && (
-    <a slot="actions" href={d.materials} target="_blank" rel="noopener noreferrer" class="btn btn-wire" style="margin-bottom: 1.5rem;">
-      Materials <Arrow kind="out" />
+    <a slot="actions" href={d.materials} target="_blank" rel="noopener noreferrer" class="link" style="display: inline-block; margin-bottom: 1.5rem;">
+      Materials
     </a>
   )}
   <Content />

@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import Arrow from '../components/Arrow.astro';
 import { getCollection } from 'astro:content';
 
 const [talks, workshops, curriculum, researchLog] = await Promise.all([
@@ -14,28 +13,24 @@ const [talks, workshops, curriculum, researchLog] = await Promise.all([
 const cards = [
   {
     href: '/curriculum',
-    eyebrow: 'Curriculum',
     title: 'Eight sessions',
     desc: 'Code against a live model every week, hooks written by hand, a talk at the end.',
     count: `${curriculum.length} module${curriculum.length === 1 ? '' : 's'}`,
   },
   {
     href: '/workshops',
-    eyebrow: 'Workshops',
     title: 'Cohorts',
     desc: 'Who ran the curriculum, and what came out of it.',
     count: `${workshops.length} cohort${workshops.length === 1 ? '' : 's'}`,
   },
   {
     href: '/talks',
-    eyebrow: 'Talks',
     title: 'Talks',
     desc: 'On getting started in AI safety research, and on what the lab studies.',
     count: `${talks.length} talk${talks.length === 1 ? '' : 's'}`,
   },
   {
     href: '/research-log',
-    eyebrow: 'Research log',
     title: 'Weekly notes',
     desc: 'What the current cohort tried each week, including what did not work.',
     count: researchLog.length === 0 ? 'Posted during a cohort' : `${researchLog.length} ${researchLog.length === 1 ? 'entry' : 'entries'}`,
@@ -49,24 +44,20 @@ const cards = [
   keywords="interpretability curriculum, AI safety cohort, mechanistic interpretability teaching"
 >
   <main>
-    <Section first eyebrow="Community" title="Community">
-      <p class="lede-lg">
+    <Section first title="Community">
+      <p class="lead" style="max-width: 46ch;">
         The lab teaches an eight-session curriculum and runs it with cohorts. Two projects from the first cohort are now under review at NeurIPS 2026 workshops, with the participants as authors.
       </p>
     </Section>
 
-    <section class="sec" style="background: var(--color-paper-warm);">
+    <section class="sec sec-warm-bg">
       <div class="container-site">
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map(c => (
-            <a href={c.href} class="card" style="gap: 0.75rem;">
-              <div class="meta-row" style="justify-content: space-between; width: 100%; margin: 0;">
-                <span class="eyebrow" style="margin: 0;">{c.eyebrow}</span>
-                <span class="meta" style="text-transform: none;">{c.count}</span>
-              </div>
+            <a href={c.href} class="card">
               <h2 class="h3">{c.title}</h2>
-              <p class="body">{c.desc}</p>
-              <span class="arrow-link" style="border: 0; margin-top: auto;">Explore <Arrow /></span>
+              <p style="color: var(--color-ink-sec); margin: 0 0 1.25rem;">{c.desc}</p>
+              <p class="label" style="margin-top: auto;">{c.count}</p>
             </a>
           ))}
         </div>
@@ -74,3 +65,7 @@ const cards = [
     </section>
   </main>
 </Base>
+
+<style>
+  .sec-warm-bg { background: var(--color-paper-warm); }
+</style>

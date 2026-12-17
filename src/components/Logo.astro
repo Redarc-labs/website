@@ -1,29 +1,35 @@
 ---
 /**
- * Redarc Labs mark + wordmark.
- *
- * The mark: an open red arc (the "red arc") around a triangle with a central
- * point, a reduced form of the original yantra. Drawn on a 32-unit grid.
- * Colours come from CSS: the triangle uses `currentColor`, the arc and point
- * use `--color-red`, so the logo follows light/dark themes with no filters.
+ * Redarc Labs lockup: the misaligned-arc mark + the drawn "redarc" wordmark
+ * + "labs" set in Switzer. Geometry lives in src/lib/logo.mjs.
+ * Ink parts use currentColor and the red segment uses --color-red, so the
+ * logo follows the light/dark theme with no image swaps.
  */
+import { MARK, MARK_SMALL, WORDMARK } from '../lib/logo.mjs';
+
 interface Props {
-  /** Mark height in px. The wordmark scales with it. */
+  /** Height of the wordmark's x-height-to-ascender box, in px. */
   size?: number;
-  /** Show "Redarc Labs" next to the mark. */
+  /** Show the wordmark next to the mark. */
   wordmark?: boolean;
   class?: string;
 }
-const { size = 26, wordmark = true, class: cls = '' } = Astro.props;
+const { size = 22, wordmark = true, class: cls = '' } = Astro.props;
+const mark = size < 24 ? MARK_SMALL : MARK;
 ---
-<span class:list={['logo', cls]} style={`--logo-size: ${size}px;`}>
-  <svg class="logo-mark" viewBox="0 0 32 32" width={size} height={size} fill="none" aria-hidden="true">
-    <path d="M16 3.5a12.5 12.5 0 1 1-10.83 6.25" stroke="var(--color-red)" stroke-width="2.5" stroke-linecap="round" />
-    <path d="M16 9l6.5 11.5h-13z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
-    <circle cx="16" cy="16.5" r="1.6" fill="var(--color-red)" />
+<span class:list={['logo', cls]} style={`--logo-h: ${size}px;`}>
+  <svg class="logo-mark" viewBox={mark.viewBox} fill="none" stroke-width={mark.stroke} aria-hidden="true">
+    {mark.ink.map((d) => <path d={d} stroke="currentColor" />)}
+    <path class="logo-seg" d={mark.red} stroke="var(--color-red)" style={`--shift: ${mark.shift}px`} />
   </svg>
   {wordmark && (
-    <span class="logo-word">Redarc <span class="logo-labs">Labs</span></span>
+    <span class="logo-type">
+      <svg class="logo-word" viewBox={WORDMARK.viewBox} fill="none" stroke-width={WORDMARK.stroke} aria-hidden="true">
+        {WORDMARK.ink.map((d) => <path d={d} stroke="currentColor" />)}
+        <path d={WORDMARK.red} stroke="currentColor" />
+      </svg>
+      <span class="logo-labs">labs</span>
+    </span>
   )}
 </span>
 
@@ -31,16 +37,20 @@ const { size = 26, wordmark = true, class: cls = '' } = Astro.props;
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--logo-size) * 0.32);
+    gap: calc(var(--logo-h) * 0.4);
     color: var(--color-ink);
+  }
+  .logo-mark { height: calc(var(--logo-h) * 0.95); width: auto; display: block; overflow: visible; }
+  .logo-type { display: inline-flex; align-items: baseline; gap: calc(var(--logo-h) * 0.22); }
+  .logo-word { height: var(--logo-h); width: auto; display: block; }
+  .logo-labs {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: calc(var(--logo-h) * 0.74);
     line-height: 1;
+    color: var(--color-ink-muted);
+    letter-spacing: -0.01em;
   }
-  .logo-mark { display: block; flex-shrink: 0; }
-  .logo-word {
-    font-size: calc(var(--logo-size) * 0.66);
-    font-weight: 620;
-    letter-spacing: -0.035em;
-    white-space: nowrap;
-  }
-  .logo-labs { font-weight: 420; opacity: 0.55; }
+  /* Nudge: on hover the segment slips back into line, then out again (JS in Nav). */
+  .logo-seg { transform-box: view-box; }
 </style>
