@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Stray from '../components/Stray.astro';
+import { MARK } from '../lib/logo.mjs';
+---
+<Base
+  title="Page not found · Redarc Labs"
+  description="This page does not exist."
+  noindex
+>
+  <main class="nf">
+    <div class="container-site">
+      <div class="nf-grid">
+        <div>
+          <h1 class="h1" style="margin-bottom: 1.25rem;">Page not found</h1>
+          <p class="lead" style="max-width: 36ch; margin-bottom: 2.25rem;">
+            This page went out of line. It may have moved, or the link may be wrong.
+          </p>
+          <div class="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="/" class="btn">Back to the homepage</a>
+            <a href="/#papers" class="link">Papers</a>
+            <a href="/curriculum" class="link">Curriculum</a>
+          </div>
+        </div>
+        <div class="nf-scene" aria-hidden="true">
+          <svg class="nf-arc" viewBox={MARK.viewBox} fill="none" stroke-width={MARK.stroke}>
+            {MARK.ink.map((d) => <path d={d} />)}
+          </svg>
+          <div class="nf-stray">
+            <Stray pose="shrug" frames={['walkA', 'walkB']} size={92} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf { min-height: 100svh; display: flex; align-items: center; padding: 8rem 0 5rem; background: var(--color-paper); }
+  .nf > .container-site { width: 100%; }
+  .nf-grid { display: grid; gap: 4rem; align-items: center; }
+  @media (width >= 768px) { .nf-grid { grid-template-columns: 1fr minmax(280px, 440px); } }
+  .nf-scene { position: relative; max-width: 440px; padding-bottom: 4rem; }
+  .nf-arc { width: min(72%, calc(100% - 170px)); height: auto; display: block; }
+  .nf-arc path { stroke: var(--color-ink); }
+  /* Stray stands off to the right, below the gap it left. */
+  .nf-stray { position: absolute; right: 0; bottom: 0; }
+</style>
+
+<script>
+  import { animate, createTimeline } from 'animejs';
+
+  const wrap = document.querySelector<HTMLElement>('.nf-stray');
+  const svg = wrap?.querySelector<SVGSVGElement>('.stray');
+  if (wrap && svg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Walk in from the right, swapping leg frames, then stop and shrug.
+    wrap.style.opacity = '0';
+    let step = 0;
+    svg.dataset.pose = 'walkA';
+    const swap = setInterval(() => { svg.dataset.pose = step++ % 2 ? 'walkA' : 'walkB'; }, 160);
+    createTimeline({ delay: 300 })
+      .add(wrap, { translateX: [160, 0], duration: 1400, ease: 'outQuad' })
+      .add(wrap, { translateY: [0, -4, 0, -4, 0], duration: 1400, ease: 'inOutSine' }, '<<')
+      .call(() => { clearInterval(swap); svg.dataset.pose = 'shrug'; })
+      .add(wrap, { translateY: [0, -6, 0], duration: 360, ease: 'outQuad' });
+    animate(wrap, { opacity: [0, 1], duration: 300, delay: 300 });
+  }
+</script>

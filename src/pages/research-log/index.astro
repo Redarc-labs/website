@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
+import Stray from '../../components/Stray.astro';
 import { getCollection } from 'astro:content';
 import { formatDate } from '../../lib/date';
 
@@ -21,7 +22,10 @@ const entries = (await getCollection('researchLog', ({ data }) => !data.draft)).
       </p>
 
       {entries.length === 0 ? (
-        <p class="text">Notes are posted weekly while a cohort is running.</p>
+        <div class="flex items-center gap-6">
+          <Stray pose="sleep" size={56} />
+          <p class="text" style="margin: 0;">Notes are posted weekly while a cohort is running.</p>
+        </div>
       ) : (
         <div class="stack-sm">
           {entries.map(e => {

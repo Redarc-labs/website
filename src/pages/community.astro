@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import Stray from '../components/Stray.astro';
 import { getCollection } from 'astro:content';
 
 const [talks, workshops, curriculum, researchLog] = await Promise.all([
@@ -45,9 +46,12 @@ const cards = [
 >
   <main>
     <Section first title="Community">
-      <p class="lead" style="max-width: 46ch;">
-        The lab teaches an eight-session curriculum and runs it with cohorts. Two projects from the first cohort are now under review at NeurIPS 2026 workshops, with the participants as authors.
-      </p>
+      <div class="intro">
+        <p class="lead" style="max-width: 46ch; margin: 0;">
+          The lab teaches an eight-session curriculum and runs it with cohorts. Two projects from the first cohort are now under review at NeurIPS 2026 workshops, with the participants as authors.
+        </p>
+        <div class="intro-stray"><Stray pose="wave" size={88} /></div>
+      </div>
     </Section>
 
     <section class="sec sec-warm-bg">
@@ -68,4 +72,19 @@ const cards = [
 
 <style>
   .sec-warm-bg { background: var(--color-paper-warm); }
+  .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5rem; flex-wrap: wrap; }
+  .intro-stray { flex: none; }
 </style>
+
+<script>
+  import { animate } from 'animejs';
+
+  // Stray waves once on arrival, and again when pointed at.
+  const fig = document.querySelector<HTMLElement>('.intro-stray');
+  const arm = fig?.querySelector<SVGPathElement>('.stray-pose[data-name="wave"] .stray-arm-r');
+  if (fig && arm && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const wave = () => animate(arm, { rotate: [0, -22, 8, -22, 0], duration: 1100, ease: 'inOutSine' });
+    setTimeout(wave, 500);
+    fig.addEventListener('mouseenter', wave);
+  }
+</script>

@@ -1,0 +1,77 @@
+---
+/**
+ * Stray, the lab's mascot: the logo's red segment, out of line and walking.
+ * For teaching pages, cohort material, empty states and the 404 page.
+ * Never on the homepage or next to the paper list.
+ *
+ * Every pose's limbs are rendered, and the visible pose is chosen with
+ * data-pose, so scripts can switch poses (e.g. walking) without re-rendering.
+ */
+import { BODY, POSES } from '../lib/mascot.mjs';
+
+interface Props {
+  pose?: keyof typeof POSES;
+  /** Rendered height in px. */
+  size?: number;
+  /** Render the walking frames too, for animation. */
+  frames?: (keyof typeof POSES)[];
+  label?: string;
+  class?: string;
+}
+const { pose = 'stand', size = 96, frames = [], label, class: cls = '' } = Astro.props;
+const shown = [...new Set([pose, ...frames])];
+
+const eyes = (kind: string, look: number[] = [0, 0]) => {
+  const [lx, ly] = look;
+  if (kind === 'closed') return { closed: 'M-14 0q4 3.5 8 0M6 0q4 3.5 8 0' };
+  if (kind === 'happy') return { closed: 'M-14 1.5q4 -5 8 0M6 1.5q4 -5 8 0' };
+  return { dots: [[-10 + lx, ly], [10 + lx, ly]] };
+};
+---
+<svg
+  class:list={['stray', cls]}
+  data-pose={pose}
+  viewBox="-56 -28 112 66"
+  height={size}
+  width={Math.round((size * 112) / 66)}
+  fill="none"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <g class="stray-figure">
+    {shown.map((name) => {
+      const p = POSES[name];
+      const e = eyes(p.eyes, p.look);
+      return (
+        <g class="stray-pose" data-name={name}>
+          <path class="stray-limb" d={[p.legL, p.legR].join('')} />
+          <path class="stray-limb stray-arm-l" d={p.armL} />
+          <path class="stray-limb stray-arm-r" d={p.armR} />
+          <path class="stray-body" d={BODY.d} stroke-width={BODY.stroke} />
+          {e.dots && e.dots.map(([x, y]) => <circle class="stray-eye" cx={x} cy={y} r="3.6" />)}
+          {e.closed && <path class="stray-lid" d={e.closed} />}
+        </g>
+      );
+    })}
+  </g>
+</svg>
+
+<style>
+  .stray { display: block; overflow: visible; }
+  .stray-pose { display: none; }
+  .stray[data-pose='stand'] .stray-pose[data-name='stand'],
+  .stray[data-pose='wave'] .stray-pose[data-name='wave'],
+  .stray[data-pose='walkA'] .stray-pose[data-name='walkA'],
+  .stray[data-pose='walkB'] .stray-pose[data-name='walkB'],
+  .stray[data-pose='shrug'] .stray-pose[data-name='shrug'],
+  .stray[data-pose='cheer'] .stray-pose[data-name='cheer'],
+  .stray[data-pose='point'] .stray-pose[data-name='point'],
+  .stray[data-pose='sit'] .stray-pose[data-name='sit'],
+  .stray[data-pose='sleep'] .stray-pose[data-name='sleep'] { display: inline; }
+  .stray-body { stroke: var(--color-red); }
+  .stray-limb { stroke: var(--color-ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .stray-eye { fill: #fff; }
+  .stray-lid { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+  .stray-arm-r { transform-box: view-box; transform-origin: 32px 4px; }
+</style>

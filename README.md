@@ -35,6 +35,8 @@ All geometry lives in `src/lib/logo.mjs` (`MARK`, a heavier `MARK_SMALL` for any
 - Type: Sentient (headings) and Switzer (text and UI), both from Fontshare and self-hosted in `public/fonts/`, declared in `src/fonts.css`
 - Motion: anime.js, in three places only: the homepage mark drawing in, the nav logo nudge on hover, and the curriculum arc. All respect reduced motion.
 
+**Mascot: Stray.** The logo's red segment, walked off on its own, with dot eyes and thin ink limbs. Poses live in `src/lib/mascot.mjs` (stand, wave, walk, shrug, cheer, point, sit, sleep) and `src/components/Stray.astro` draws one: `<Stray pose="wave" size={88} />`. It belongs on teaching pages, cohort material, empty states and the 404 page; keep it off the homepage and away from the papers.
+
 If you change the logo, edit `src/lib/logo.mjs`, then run `node scripts/render-brand-assets.mjs` (needs Playwright with Chromium) to rewrite the SVGs and PNGs in `public/`.
 
 ## Page building blocks
