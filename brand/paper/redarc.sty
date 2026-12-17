@@ -1,0 +1,159 @@
+% redarc.sty: Redarc Labs style for arXiv preprints and tech reports.
+% Venue submissions keep the venue's own style file; this is only for
+% papers Redarc Labs posts itself.
+%
+% Compile with XeLaTeX or LuaLaTeX (it needs fontspec):
+%   xelatex example.tex
+%
+% Options:
+%   preprint   (default) brand header, title page, running heads
+%   anonymous  no logo, no names, no affiliation: for blind review copies
+%
+% Commands, all used before \maketitle:
+%   \title{...}                 full title
+%   \shorttitle{...}            running head on pages 2+
+%   \author{Name\equal \and Name\equal \and Name}
+%   \affiliation{Redarc Labs}
+%   \correspondence{hello@redarclabs.com}
+%   \papernote{Preprint. December 2026.}   shown in the header line
+%   \keywords{A, B, C}
+%   \begin{abstract} ... \end{abstract}    put it before \maketitle
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{redarc}[2026/12/17 Redarc Labs paper style]
+
+\newif\ifredarc@anon \redarc@anonfalse
+\DeclareOption{anonymous}{\redarc@anontrue}
+\DeclareOption{preprint}{\redarc@anonfalse}
+\ProcessOptions\relax
+
+\RequirePackage{iftex}
+\ifPDFTeX\PackageError{redarc}{Compile with XeLaTeX or LuaLaTeX}{fontspec needs one of the two.}\fi
+\RequirePackage{lmodern}
+\RequirePackage[a4paper,top=26mm,bottom=28mm,left=30mm,right=30mm,headsep=9mm,footskip=12mm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage[protrusion=true]{microtype}
+\RequirePackage{hyperref}
+
+% ---- Colour: ink for everything, red for one thing (the mark) ----------
+\definecolor{rdInk}{HTML}{1A1918}
+\definecolor{rdInkSec}{HTML}{45423E}
+\definecolor{rdMuted}{HTML}{6B6762}
+\definecolor{rdRed}{HTML}{B83228}
+\definecolor{rdWarm}{HTML}{F6F4EF}
+\definecolor{rdRule}{HTML}{E4E1DA}
+\color{rdInk}
+
+% ---- Type: Sentient for reading, Switzer for names, labels, headings -----
+\def\redarc@fontdir{\detokenize{fonts/}}
+\setmainfont{Sentient}[
+  Path=\redarc@fontdir, Extension=.ttf,
+  UprightFont=*-Regular, ItalicFont=*-Italic,
+  BoldFont=*-Medium, BoldItalicFont=*-MediumItalic,
+  Numbers=Lining]
+\setsansfont{Switzer}[
+  Path=\redarc@fontdir, Extension=.ttf,
+  UprightFont=*-Regular, ItalicFont=*-Italic,
+  BoldFont=*-Medium, BoldItalicFont=*-MediumItalic]
+\newfontfamily\redarc@sans{Switzer}[
+  Path=\redarc@fontdir, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Medium, ItalicFont=*-Italic, Ligatures=TeX]
+\newcommand\rdlabel{\redarc@sans\bfseries}
+\linespread{1.12}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\frenchspacing
+\setlength{\emergencystretch}{2em}
+
+\hypersetup{colorlinks=true, linkcolor=rdInk, citecolor=rdInk, urlcolor=rdInk,
+  pdfcreator={Redarc Labs}}
+
+% ---- Headings ---------------------------------------------------------------
+\titleformat{\section}{\redarc@sans\bfseries\fontsize{12.5}{16}\selectfont}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\redarc@sans\bfseries\fontsize{10.5}{14}\selectfont}{\thesubsection}{0.8em}{}
+\titleformat{\paragraph}[runin]{\redarc@sans\bfseries\fontsize{9.5}{13}\selectfont}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{2.2\baselineskip}{0.7\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.5\baselineskip}{0.5\baselineskip}
+\setlist{leftmargin=1.4em, itemsep=0.2em, topsep=0.5em}
+
+% ---- Front matter -----------------------------------------------------------
+\def\redarc@short{}\newcommand\shorttitle[1]{\def\redarc@short{#1}}
+\def\redarc@aff{Redarc Labs}\newcommand\affiliation[1]{\def\redarc@aff{#1}}
+\def\redarc@mail{}\newcommand\correspondence[1]{\def\redarc@mail{#1}}
+\def\redarc@note{Preprint}\newcommand\papernote[1]{\def\redarc@note{#1}}
+\def\redarc@kw{}\newcommand\keywords[1]{\def\redarc@kw{#1}}
+\newcommand\equal{\textsuperscript{\,*}}
+\newif\ifredarc@hasequal \redarc@hasequalfalse
+\renewcommand\and{\unskip,\ \ignorespaces}
+
+\RequirePackage{environ}
+\def\redarc@abstract{}
+\RenewEnviron{abstract}{\expandafter\gdef\expandafter\redarc@abstract\expandafter{\BODY}}
+
+% The lockup: the drawn mark-and-wordmark, then "labs" in Switzer.
+\newcommand\redarclockup[1][4.6mm]{%
+  \raisebox{-0.02em}{\includegraphics[height=#1]{lockup.pdf}}%
+  \hspace{0.28em}{\redarc@sans\fontsize{9.4}{10}\selectfont\color{rdMuted}labs}}
+
+\renewcommand\maketitle{%
+  \thispagestyle{redarcfirst}%
+  \begingroup
+  \raggedright
+  \ifredarc@anon\else
+    \noindent\redarclockup\hfill{\redarc@sans\fontsize{8.5}{10}\selectfont\color{rdMuted}\redarc@note}\par
+    \vspace{19mm}%
+  \fi
+  {\fontsize{23}{27.5}\selectfont\addfontfeatures{LetterSpace=-1.2}\@title\par}%
+  \vspace{7mm}%
+  \ifredarc@anon
+    {\redarc@sans\fontsize{10}{14}\selectfont Anonymous authors\par}%
+  \else
+    {\redarc@sans\bfseries\fontsize{10.5}{15}\selectfont \@author\par}%
+    \vspace{1.6mm}%
+    {\redarc@sans\fontsize{9.5}{13.5}\selectfont\color{rdInkSec}%
+      \redarc@aff\ifx\redarc@mail\@empty\else\quad\redarc@mail\fi\par
+      \redarc@starnote}%
+  \fi
+  \vspace{9mm}%
+  \ifx\redarc@abstract\@empty\else
+  \begin{tcolorbox}[enhanced, colback=rdWarm, colframe=rdWarm, arc=1.6mm,
+      boxrule=0pt, left=6.5mm, right=6.5mm, top=5.5mm, bottom=5.5mm]
+    {\rdlabel\fontsize{9.5}{12}\selectfont Abstract\par}\vspace{2.2mm}%
+    {\fontsize{9.6}{13.6}\selectfont\redarc@abstract\par}%
+    \ifx\redarc@kw\@empty\else
+      \vspace{3mm}{\redarc@sans\fontsize{8.6}{12}\selectfont\color{rdInkSec}%
+        {\bfseries\color{rdInk}Keywords}\quad\redarc@kw\par}%
+    \fi
+  \end{tcolorbox}%
+  \fi
+  \endgroup
+  \vspace{4mm}%
+}
+% "* Equal contribution" appears only when \equal was used in \author.
+\def\redarc@starnote{\begingroup\def\equal{\global\redarc@hasequaltrue}%
+  \setbox0\hbox{\@author}\endgroup
+  \ifredarc@hasequal{\fontsize{8.5}{12}\selectfont\textsuperscript{*}\,Equal contribution\par}\fi}
+
+% ---- Page styles ------------------------------------------------------------
+\fancypagestyle{redarcfirst}{%
+  \fancyhf{}\renewcommand\headrulewidth{0pt}%
+  \fancyfoot[L]{\redarc@sans\fontsize{8}{10}\selectfont\color{rdMuted}%
+    \ifredarc@anon Under review\else redarclabs.com\fi}%
+  \fancyfoot[R]{\redarc@sans\fontsize{8}{10}\selectfont\color{rdMuted}\thepage}}
+\fancypagestyle{redarc}{%
+  \fancyhf{}\renewcommand\headrulewidth{0pt}%
+  \fancyhead[L]{\redarc@sans\fontsize{8}{10}\selectfont\color{rdMuted}%
+    \ifx\redarc@short\@empty\@title\else\redarc@short\fi}%
+  \fancyhead[R]{\ifredarc@anon\else\raisebox{-0.15em}{\includegraphics[height=2.2mm]{mark.pdf}}\fi}%
+  \fancyfoot[R]{\redarc@sans\fontsize{8}{10}\selectfont\color{rdMuted}\thepage}}
+\pagestyle{redarc}
+
+% Captions in Switzer, small.
+\RequirePackage[font={small,sf}, labelfont=bf, labelsep=period, skip=6pt]{caption}
+
+\endinput

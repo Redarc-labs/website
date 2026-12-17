@@ -1,0 +1,52 @@
+\documentclass[10pt]{article}
+\usepackage{redarc}            % or \usepackage[anonymous]{redarc} for a blind copy
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\title{Does a Language Model Say ``I Don't Know'' Because It Lacks the Fact, or Because the Entity Is Obscure?}
+\shorttitle{``I Don't Know'' and entity popularity}
+\author{Sheryl Mehta\equal \and Shagun Chadha\equal \and Shivam Dubey \and Manan Wadhwa}
+\affiliation{Redarc Labs}
+\correspondence{hello@redarclabs.com}
+\papernote{Preprint. arXiv:2612.26014. December 2026.}
+\keywords{Abstention, Evaluation, Entity popularity}
+
+\begin{abstract}
+A model's ``I don't know'' tracks how obscure the entity is, not only whether it knows the fact. On facts Llama-3.1-8B answers correctly, it still abstains in 61\% of replies about obscure entities and 0.3\% about popular ones.
+[This page is the Redarc Labs template's example. Replace this abstract with the paper's own.]
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+\section{Using this template}
+This file shows the Redarc Labs style for preprints and tech reports that the lab posts itself. Papers submitted to a venue keep that venue's own style file; when a venue allows a preprint on arXiv, the arXiv version may use this one.
+
+Compile with XeLaTeX: \texttt{xelatex example.tex}. Keep \texttt{redarc.sty}, \texttt{lockup.pdf}, \texttt{mark.pdf} and the \texttt{fonts} folder next to the paper. arXiv accepts XeLaTeX sources; upload the same files.
+
+\subsection{Front matter}
+Set \texttt{\textbackslash title}, \texttt{\textbackslash author} (mark co-first authors with \texttt{\textbackslash equal}), \texttt{\textbackslash affiliation}, \texttt{\textbackslash correspondence}, \texttt{\textbackslash papernote} and \texttt{\textbackslash keywords}, and put the abstract environment before \texttt{\textbackslash begin\{document\}} or before \texttt{\textbackslash maketitle}. A blind review copy uses the \texttt{anonymous} option, which removes the logo, the names and the affiliation.
+
+\subsection{Colour}
+Everything is ink. The only red on the page is the mark in the header. Figures follow the same rule: one series, value or region in red, the rest in ink and greys.
+
+\section{Text, tables and maths}
+Body text is Sentient at 10~pt; headings, captions, names and labels are Switzer. Equations use the default maths fonts:
+\begin{equation}
+  \Pr(\text{abstain} \mid \text{correct}, \text{obscure}) = 0.61 .
+\end{equation}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+Entities & Abstain on facts answered correctly \\
+\midrule
+Obscure & 61\% \\
+Popular & 0.3\% \\
+\bottomrule
+\end{tabular}
+\caption{The headline result, as a table in this style.}
+\end{table}
+
+\end{document}
