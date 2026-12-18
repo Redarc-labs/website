@@ -8,9 +8,11 @@
     "build": "astro build",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
-    "astro": "astro"
+    "astro": "astro",
+    "editor": "animejs-editor serve"
   },
   "devDependencies": {
+    "@animatorkit/editor": "^1.2.0",
     "@astrojs/cloudflare": "^13.7.0",
     "@types/node": "^24.12.3",
     "tailwindcss": "^4.3.0",
