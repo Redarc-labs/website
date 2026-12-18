@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { claims, directions, slug } from '../data/research';
+---
+<Base
+  title="Research · Redarc Labs"
+  description="The Redarc Labs thesis: a deployed system has capabilities its model does not. Four claims, the papers they rest on, and the open questions the lab is working on next."
+  ogDescription="A deployed system has capabilities its model does not."
+  keywords="non-model capabilities, AI control, model organisms, interpretability evaluation, AI safety research"
+>
+  <main id="main">
+    <Section first id="thesis" title="Research">
+      <p class="text" style="margin-bottom: 2.5rem;">
+        A frontier lab trains and evaluates a model. What gets deployed is a system: the model plus adapters and fine-tunes, attached data, a harness or control environment, other agents, and a user who keeps interacting with it. That system has capabilities the checkpoint alone does not have. They were not trained in, they are not on the model card, and no benchmark measures them. Redarc Labs builds the cases where the answer is known and checks whether the instruments can find it.
+      </p>
+      <p class="h3" style="font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.375rem, 2.4vw, 1.75rem); max-width: 30ch; margin-bottom: 1rem;">
+        A capability that was built on top only shows up when you intervene.
+      </p>
+      <p class="text" style="margin-bottom: 3rem;">
+        Vary the dose, add a sham arm, compare against a case where the answer is already known, and commit the verdict rule before the data exists. Four claims: the first three rest on papers, the fourth is a direction.
+      </p>
+      <ol class="stack-sm" style="list-style: none; margin: 0; padding: 0;">
+        {claims.map((c) => (
+          <li class="claim">
+            <h2 class="claim-t">{c.claim}</h2>
+            <p class="text" style="margin-bottom: 0.5rem;">{c.evidence}</p>
+            <p class="label">
+              {c.direction
+                ? <a class="link-quiet" href="#questions">A direction, not yet a finding</a>
+                : <>Rests on {c.basis.split('; ').map((b, i) => <>{i > 0 && ' and '}<a class="link-quiet" href={`/papers#${slug(b)}`}>{b}</a></>)}</>}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+
+    <Section id="questions" tone="warm" title="Open questions">
+      <div class="stack-sm">
+        {directions.map((d) => (
+          <div>
+            <h3 class="h3" style="margin-bottom: 0.5rem;">{d.title}</h3>
+            <p class="text">{d.body}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+  </main>
+</Base>
+
+<style>
+  /* Thesis claims read as statements, not as titles. */
+  .claim-t { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+  #questions { scroll-margin-top: 4rem; }
+</style>

@@ -1,0 +1,25 @@
+---
+import Entry from '../../components/Entry.astro';
+import { getCollection, render } from 'astro:content';
+import { formatDate } from '../../lib/date';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const kicker = [formatDate(d.date), d.authors.join(', ')].filter(Boolean).join(' · ');
+---
+<Entry
+  pageTitle={`${d.title} · Blog · Redarc Labs`}
+  title={d.title}
+  summary={d.summary}
+  back={{ href: '/blog', label: 'Blog' }}
+  kicker={kicker}
+  tags={d.tags}
+>
+  <Content />
+</Entry>

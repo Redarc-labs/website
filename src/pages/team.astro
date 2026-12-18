@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { people, collaborators } from '../data/research';
+---
+<Base
+  title="Team · Redarc Labs"
+  description="Redarc Labs is run by its two co-founders, Shivam Dubey and Manan Wadhwa, with collaborators from the lab's first teaching cohort."
+  ogDescription="The founders and collaborators of Redarc Labs."
+  keywords="Redarc Labs team, Shivam Dubey, Manan Wadhwa, AI safety researchers"
+>
+  <main id="main">
+    <Section first id="founders" title="Team">
+      <p class="text" style="margin-bottom: 3rem;">
+        Both founders are co-first authors on the three NeurIPS 2026 workshop papers and on Toxin Feature Hierarchy in ESM-2.
+      </p>
+      <div class="grid gap-14 md:grid-cols-2">
+        {people.map((p) => (
+          <div>
+            <h2 class="h3" style="font-size: 1.5rem; font-weight: 400; margin-bottom: 0.25rem;">{p.name}</h2>
+            <p class="label" style="margin-bottom: 0.875rem;">{p.role} · {p.detail}</p>
+            <p style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9375rem; margin: 0 0 1.75rem;">
+              {p.socials.map((s) => (
+                <a
+                  class="link-quiet"
+                  href={s.href}
+                  target={s.href.startsWith('mailto') ? undefined : '_blank'}
+                  rel={s.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+                >{s.label}</a>
+              ))}
+            </p>
+            <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem;">
+              {p.items.map((it) => (
+                <li>
+                  <span style="display: block; font-weight: 500; color: var(--color-ink);">{it.label}</span>
+                  <span class="label">{it.meta}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Section>
+
+    <Section id="collaborators" tone="warm" title="Collaborators">
+      <p class="text">
+        {collaborators.join(', ')}. Co-authors on the two papers that came out of the first cohort.
+      </p>
+    </Section>
+  </main>
+</Base>

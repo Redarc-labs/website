@@ -3,212 +3,14 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import HeroMark from '../components/HeroMark.astro';
 import ResearchFocus from '../components/ResearchFocus.astro';
+import { getCollection } from 'astro:content';
+import { pubs, focus, people, slug } from '../data/research';
+import { formatDate } from '../lib/date';
 
-// 2026 papers: three at NeurIPS 2026 workshops, one under review, one preprint.
-// `short` is the name other parts of the page use to link to a paper (#slug).
-// `href` is added when a preprint exists; a card without one renders no link.
-// `cohort: true` marks papers that came out of cohort 01.
-const pubs = [
-  {
-    year: '2026',
-    venue: 'New in ML · NeurIPS 2026',
-    short: 'Known by Construction',
-    title: 'Known by Construction: Calibrating Model-State Instruments Against Models Whose State Was Installed, Hidden, or Never Present',
-    authors: 'Manan Wadhwa*, Shivam Dubey*',
-    href: 'https://arxiv.org/abs/2612.01670',
-    finding: 'Seven instruments that claim to read a model\'s internal state were tested on models where the state was installed, hidden, or absent by construction. Every one read the prompt or the training history instead.',
-    tags: ['Model organisms', 'Instrument calibration', 'Hidden objectives'],
-  },
-  {
-    year: '2026',
-    venue: 'Interpreting Agent Behavior · NeurIPS 2026',
-    short: 'Steered Affect',
-    title: 'Steered Affect Moves a Partner Agent\'s Activations, and the Logistic Probe That Reads It Returns a Tie-Break, Not an Estimate',
-    authors: 'Manan Wadhwa*, Shivam Dubey*, Debojeet Ghosh, Shreyansh Kumar, Ayushman Garg',
-    finding: 'One agent\'s steered emotional state shows up in a second agent\'s activations. The standard probe used to read it is a tie-break, not a measurement, and the standard ablation control is too weak to notice.',
-    tags: ['Multi-agent', 'Probe reliability', 'Steering'],
-    cohort: true,
-  },
-  {
-    year: '2026',
-    venue: 'Interpretability as a Science · NeurIPS 2026',
-    short: 'Dead Salmons',
-    title: 'Dead Salmons Have a False-Positive Rate: A Calibrated Null-Model Test for Interpretability',
-    authors: 'Manan Wadhwa*, Shivam Dubey*',
-    finding: 'Probes, concept directions, and SAE feature selection report confident findings on networks that learned nothing. The shuffled-label control everyone runs does not catch it.',
-    tags: ['Null models', 'False positives', 'SAEs'],
-  },
-  {
-    year: '2026',
-    venue: 'UniReps · Under review',
-    short: 'Distance to the Boundary',
-    title: 'Distance to the Boundary Is Not Steering Resistance',
-    authors: 'Manan Wadhwa*, Shivam Dubey*',
-    finding: 'Fixed-dose steering audits rank aligned models as least controllable because the model\'s margin grew, not because the steering direction weakened.',
-    tags: ['Steering audits', 'Post-training', 'Refusal'],
-  },
-  {
-    year: '2026',
-    venue: 'arXiv · Preprint',
-    short: 'I Don\'t Know',
-    title: 'Does a Language Model Say "I Don\'t Know" Because It Lacks the Fact, or Because the Entity Is Obscure?',
-    href: 'https://arxiv.org/abs/2612.26014',
-    authors: 'Sheryl Mehta*, Shagun Chadha*, Shivam Dubey, Manan Wadhwa',
-    finding: 'A model\'s "I don\'t know" tracks how obscure the entity is, not only whether it knows the fact. On facts Llama-3.1-8B answers correctly, it still abstains in 61% of replies about obscure entities and 0.3% about popular ones.',
-    tags: ['Abstention', 'Evaluation', 'Entity popularity'],
-    cohort: true,
-  },
-];
-
-const earlier = [
-  {
-    year: '2026',
-    venue: 'GenBio Workshop · ICML 2026',
-    title: 'Toxin Feature Hierarchy in ESM-2',
-    authors: 'Shivam Dubey*, Manan Wadhwa*',
-    href: 'https://openreview.net/pdf?id=Nb3y9BzCOi',
-    tags: ['Protein LM', 'Biosecurity'],
-  },
-  {
-    year: '2026',
-    venue: 'TAIS 2026',
-    title: 'Loss Landscape Response to Adversarial Perturbation Is Architecture-Dependent',
-    authors: 'Shivam Dubey, Jason Hoelscher-Obermaier',
-    href: 'https://tais2026.cc/proceedings/dubey-landscape-response',
-    tags: ['Adversarial robustness'],
-  },
-  {
-    year: '2025',
-    venue: 'Reliable ML from Unreliable Data · NeurIPS 2025',
-    title: 'Fourier Gradient Regularisation for Adversarial Robustness',
-    authors: 'Shivam Dubey',
-    href: 'https://neurips.cc/virtual/2025/loc/san-diego/125208',
-    tags: ['Adversarial robustness'],
-  },
-];
-
-// Thesis claims. Each rests on a paper above; claim 04 is a direction, not a finding.
-// Claim `basis` titles link to the paper of the same short name below.
-const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-
-const claims = [
-  {
-    n: '01',
-    claim: 'Capabilities get added after release, and can be hidden.',
-    evidence: 'An adapter installed a habit the checkpoint never had, a second adapter hid it behind baseline behaviour, and seven state-reading instruments could not tell the two apart.',
-    basis: 'Known by Construction',
-  },
-  {
-    n: '02',
-    claim: 'Some capabilities exist only between components, not inside any one model.',
-    evidence: 'Steer one agent\'s affect and a second agent\'s activations move with the dose. Neither model has that behaviour alone.',
-    basis: 'Steered Affect',
-  },
-  {
-    n: '03',
-    claim: 'The instruments meant to read model internals have an unmeasured false-positive rate.',
-    evidence: 'Probes, concept directions, and SAE features report confident findings on untrained networks, and fixed-dose steering audits mis-rank models for a reason unrelated to steering.',
-    basis: 'Dead Salmons; Distance to the Boundary',
-  },
-  {
-    n: '04',
-    claim: 'How a model behaves inside a harness is decided by the harness as much as by the model.',
-    evidence: 'Model organisms with objectives inserted at different training stages, run inside monitored and tool-restricted environments, to see what the overseer can and cannot detect.',
-    basis: 'Direction',
-    direction: true,
-  },
-];
-
-// The three research areas, shown as stops on the arc under the hero.
-const focus = [
-  {
-    id: 'calibration',
-    name: 'Calibration',
-    question: 'Do the instruments read what they claim to?',
-    body: 'The tools used to read a model\'s internals report confident findings even on networks that learned nothing. We test probes, concept directions, SAE features and steering audits on models where the answer is known by construction, so each can ship with its own false-positive rate.',
-    papers: [['Known by Construction', '#known-by-construction'], ['Dead Salmons', '#dead-salmons'], ['Distance to the Boundary', '#distance-to-the-boundary']],
-  },
-  {
-    id: 'harness',
-    name: 'Harness',
-    question: 'What does the software around a model add that the model itself lacks?',
-    body: 'Adapters, attached data and other agents add capabilities no model card lists. We install them on purpose, then check whether anyone can find them.',
-    papers: [['Known by Construction', '#known-by-construction'], ['Steered Affect', '#steered-affect']],
-  },
-  {
-    id: 'control',
-    name: 'Control',
-    question: 'Can an overseer tell when a model is hiding something?',
-    body: 'Model organisms with objectives inserted at different training stages, run inside monitored and tool-restricted environments, to see what an overseer can and cannot detect.',
-    status: ['A direction, not yet a finding', '#questions'],
-  },
-];
-
-const directions = [
-  {
-    id: 'Q1',
-    title: 'Behaviour inside control environments',
-    body: 'Does a model with an installed habit behave differently under monitoring and restricted tools than outside them, and can the overseer tell? A control environment makes the answer known by design, which is what the lab\'s method needs.',
-  },
-  {
-    id: 'Q2',
-    title: 'Persistence of hidden objectives',
-    body: 'Which training stage makes an inserted objective survive retraining, distillation, and prompt variation? The model organisms come from the founders\' MARS fellowship work at the Cambridge AI Safety Hub.',
-  },
-  {
-    id: 'Q3',
-    title: 'Capabilities between agents',
-    body: 'Affect transfers between agents. What else does, and at what dose?',
-  },
-  {
-    id: 'Q4',
-    title: 'A calibrated instrument suite',
-    body: 'Every instrument the lab has tested fails on a null it did not run. The long-term goal is a set of state-reading tools that ship with their own false-positive rate.',
-  },
-];
-
-const people = [
-  {
-    name: 'Shivam Dubey',
-    role: 'Co-Founder',
-    detail: 'BS Data Science, IIT Madras, 2023 to 2027',
-    socials: [
-      { label: 'shivam@redarclabs.com', href: 'mailto:shivam@redarclabs.com' },
-      { label: 'GitHub', href: 'https://github.com/punctualprocrastinator/' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/syntaxsavant/' },
-    ],
-    items: [
-      { label: 'Fairness-Aware Speculative Decoding (FASD)', meta: 'MIT Technology Review cited · 77% bias reduction at 6% latency overhead' },
-      { label: 'Fourier Gradient Regularisation (FGR)', meta: 'NeurIPS 2025 · 2× adversarial robustness on ResNet-18' },
-      { label: 'Apart Research fellow', meta: 'Under Jason Hoelscher-Obermaier · accepted TAIS Oxford' },
-      { label: 'MARS V Research Fellow', meta: 'Cambridge AI Safety Hub' },
-    ],
-  },
-  {
-    name: 'Manan Wadhwa',
-    role: 'Co-Founder',
-    detail: 'B.Tech Computer Science, MAIT (GGSIPU), expected 2027',
-    socials: [
-      { label: 'manan@redarclabs.com', href: 'mailto:manan@redarclabs.com' },
-      { label: 'GitHub', href: 'https://github.com/Manan-Wadhwa/' },
-      { label: 'LinkedIn', href: 'https://linkedin.com/in/manan-wadhwa' },
-    ],
-    items: [
-      { label: 'MARS Research Fellow', meta: 'Cambridge AI Safety Hub' },
-      { label: 'Google Summer of Code 2026', meta: 'HumanAI organisation' },
-      { label: 'Technical AI Safety Fellow', meta: 'AI Safety Initiative, Georgia Tech' },
-      { label: 'BlueDot Impact', meta: 'Technical AI Safety and Biosecurity certifications' },
-    ],
-  },
-];
-
-const collaborators = [
-  'Sheryl Mehta',
-  'Shagun Chadha',
-  'Debojeet Ghosh',
-  'Shreyansh Kumar',
-  'Ayushman Garg',
-];
+const latest = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+const founders = people.map((p) => p.name).join(' and ');
 ---
 <Base
   title="Redarc Labs · Non-model capabilities"
@@ -216,6 +18,17 @@ const collaborators = [
   ogDescription="What a deployed system can do that its model cannot."
   keywords="non-model capabilities, AI control, model organisms, interpretability evaluation, AI safety"
 >
+  <!-- Old links pointed at sections of this page; send them to the page that now holds each one. -->
+  <script is:inline>
+    (function () {
+      var h = location.hash.slice(1);
+      if (!h) return;
+      var map = { papers: '/papers', earlier: '/papers#earlier', thesis: '/research', questions: '/research#questions', team: '/team', teaching: '/community' };
+      var papers = ['known-by-construction', 'steered-affect', 'dead-salmons', 'distance-to-the-boundary', 'i-don-t-know'];
+      var to = map[h] || (papers.indexOf(h) > -1 ? '/papers#' + h : null);
+      if (to) location.replace(to);
+    })();
+  </script>
   <main id="main">
     <!-- Hero: one statement, one action, one fact. -->
     <section id="home" class="hero">
@@ -229,7 +42,7 @@ const collaborators = [
               Static evals measure the checkpoint. The interesting capabilities were built on top of it.
             </p>
             <div class="flex flex-wrap items-center gap-x-7 gap-y-4" style="margin-bottom: 2.5rem;">
-              <a href="#papers" class="btn">Read the papers</a>
+              <a href="/papers" class="btn">Read the papers</a>
               <a href="/community" class="link">Teaching</a>
             </div>
             <p class="label">Three papers at NeurIPS 2026 workshops, one under review and one preprint.</p>
@@ -246,120 +59,26 @@ const collaborators = [
       <div class="container-site">
         <h2 class="h2" style="margin-bottom: 2rem;">Research focus</h2>
         <ResearchFocus areas={focus} />
+        <p style="margin: 2.5rem 0 0;"><a class="link" href="/research">The thesis and open questions</a></p>
       </div>
     </section>
 
-    <!-- Thesis -->
-    <Section id="thesis" title="Thesis">
-      <p class="text" style="margin-bottom: 2.5rem;">
-        A frontier lab trains and evaluates a model. What gets deployed is a system: the model plus adapters and fine-tunes, attached data, a harness or control environment, other agents, and a user who keeps interacting with it. That system has capabilities the checkpoint alone does not have. They were not trained in, they are not on the model card, and no benchmark measures them. Redarc Labs builds the cases where the answer is known and checks whether the instruments can find it.
-      </p>
-      <p class="h3" style="font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.375rem, 2.4vw, 1.75rem); max-width: 30ch; margin-bottom: 1rem;">
-        A capability that was built on top only shows up when you intervene.
-      </p>
-      <p class="text" style="margin-bottom: 3rem;">
-        Vary the dose, add a sham arm, compare against a case where the answer is already known, and commit the verdict rule before the data exists. Four claims, each resting on a paper below.
-      </p>
-      <ol class="stack-sm" style="list-style: none; margin: 0; padding: 0;">
-        {claims.map((c) => (
-          <li class="claim">
-            <h3 class="claim-t">{c.claim}</h3>
-            <p class="text" style="margin-bottom: 0.5rem;">{c.evidence}</p>
-            <p class="label">
-              {c.direction
-                ? 'A direction, not yet a finding'
-                : <>Rests on {c.basis.split('; ').map((b, i) => <>{i > 0 && ' and '}<a class="link-quiet" href={`#${slug(b)}`}>{b}</a></>)}</>}
-            </p>
-          </li>
-        ))}
-      </ol>
-    </Section>
-
-    <!-- Papers -->
-    <Section id="papers" tone="warm" title="Papers" note="* co-first author">
-      <p class="text" style="margin-bottom: 3rem;">
-        Three papers at NeurIPS 2026 workshops, one under review and one preprint. Workshop papers are non-archival.
-      </p>
-      <div class="stack">
-        {pubs.map((p) => (
-          <article id={slug(p.short)} class="paper">
-            <p class="label" style="margin-bottom: 0.5rem;">{p.venue}</p>
-            <h3 class="h3" style="margin-bottom: 0.5rem; max-width: 40ch;">
-              {p.href ? <a class="link-title" href={p.href} target="_blank" rel="noopener noreferrer">{p.title}</a> : p.title}
-            </h3>
-            <p style="font-size: 0.9375rem; color: var(--color-ink-sec); margin: 0 0 0.75rem;">{p.authors}</p>
-            <p class="text" style="margin-bottom: 0.875rem;">{p.finding}</p>
-            <div class="flex flex-wrap gap-x-6 gap-y-2">
-              {p.href && <a class="link" href={p.href} target="_blank" rel="noopener noreferrer">Read the paper</a>}
-              {p.cohort && <a class="link" href="/workshops/cohort-01">From cohort 01</a>}
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <h3 class="sub" style="margin: 4.5rem 0 1.5rem;">Earlier work</h3>
+    <!-- Findings: one per paper, the full list lives on /papers. -->
+    <Section id="findings" title="Findings">
       <ul class="stack-sm" style="list-style: none; margin: 0; padding: 0;">
-        {earlier.map((p) => (
+        {pubs.map((p) => (
           <li>
-            <p class="label" style="margin-bottom: 0.25rem;">{p.venue}</p>
-            <a class="link-title" href={p.href} target="_blank" rel="noopener noreferrer" style="font-size: 1.0625rem; font-weight: 500;">{p.title}</a>
-            <p style="font-size: 0.9375rem; color: var(--color-ink-sec); margin: 0.25rem 0 0;">{p.authors}</p>
+            <p class="label" style="margin-bottom: 0.375rem;">{p.venue}</p>
+            <h3 class="h3" style="margin-bottom: 0.375rem;"><a class="link-title" href={`/papers#${slug(p.short)}`}>{p.short}</a></h3>
+            <p class="text" style="margin: 0;">{p.finding}</p>
           </li>
         ))}
       </ul>
-    </Section>
-
-    <!-- Open questions -->
-    <Section id="questions" title="Open questions">
-      <div class="stack-sm">
-        {directions.map((d) => (
-          <div>
-            <h3 class="h3" style="margin-bottom: 0.5rem;">{d.title}</h3>
-            <p class="text">{d.body}</p>
-          </div>
-        ))}
-      </div>
-    </Section>
-
-    <!-- Team -->
-    <Section id="team" tone="warm" title="Founders">
-      <p class="text" style="margin-bottom: 3rem;">
-        Both founders are co-first authors on the three NeurIPS 2026 workshop papers and on Toxin Feature Hierarchy in ESM-2.
-      </p>
-      <div class="grid gap-14 md:grid-cols-2">
-        {people.map((p) => (
-          <div>
-            <h3 class="h3" style="font-size: 1.5rem; font-weight: 400; margin-bottom: 0.25rem;">{p.name}</h3>
-            <p class="label" style="margin-bottom: 0.875rem;">{p.role} · {p.detail}</p>
-            <p style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9375rem; margin: 0 0 1.75rem;">
-              {p.socials.map((s) => (
-                <a
-                  class="link-quiet"
-                  href={s.href}
-                  target={s.href.startsWith('mailto') ? undefined : '_blank'}
-                  rel={s.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-                >{s.label}</a>
-              ))}
-            </p>
-            <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem;">
-              {p.items.map((it) => (
-                <li>
-                  <span style="display: block; font-weight: 500; color: var(--color-ink);">{it.label}</span>
-                  <span class="label">{it.meta}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <h3 class="sub" style="margin: 4rem 0 0.75rem;">Collaborators</h3>
-      <p class="text">
-        {collaborators.join(', ')}. Co-authors on the two papers that came out of the first cohort.
-      </p>
+      <p style="margin: 2.5rem 0 0;"><a class="link" href="/papers">All papers and earlier work</a></p>
     </Section>
 
     <!-- Teaching -->
-    <Section id="teaching" title="Teaching">
+    <Section id="teaching" tone="warm" title="Teaching">
       <p class="text" style="margin-bottom: 1.75rem;">
         The lab teaches an eight-session curriculum and runs it with cohorts. Two of the papers above came out of the first cohort.
       </p>
@@ -374,6 +93,29 @@ const collaborators = [
         ))}
       </ul>
     </Section>
+
+    {latest.length > 0 && (
+      <Section id="blog" title="From the blog">
+        <ul class="stack-sm" style="list-style: none; margin: 0; padding: 0;">
+          {latest.map((p) => (
+            <li>
+              <p class="label" style="margin-bottom: 0.375rem;">{formatDate(p.data.date)}</p>
+              <h3 class="h3" style="margin-bottom: 0.375rem;"><a class="link-title" href={`/blog/${p.id}`}>{p.data.title}</a></h3>
+              <p class="text" style="margin: 0;">{p.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+        <p style="margin: 2.5rem 0 0;"><a class="link" href="/blog">All posts</a></p>
+      </Section>
+    )}
+
+    <!-- Team: one line, the people live on /team. -->
+    <Section id="people" tone={latest.length > 0 ? 'warm' : 'paper'} title="Team">
+      <p class="text" style="margin-bottom: 1.75rem;">
+        Founded and run by {founders}, with collaborators from the first cohort.
+      </p>
+      <a class="link" href="/team">Meet the team</a>
+    </Section>
   </main>
 </Base>
 
@@ -385,12 +127,6 @@ const collaborators = [
   @media (width >= 768px) { .hero { min-height: min(100svh, 820px); display: flex; align-items: center; padding: 8rem 0 5rem; } }
   .hero > .container-site { width: 100%; }
   .focus { background: var(--color-paper-warm); }
-  /* Thesis claims read as statements, not as titles. */
-  .claim-t { font-weight: 400; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
-  /* Sub-headings inside a section: small, sans, set off by a rule. */
-  .sub { font-family: var(--font-sans); font-size: 1rem; font-weight: 500; padding-top: 1.5rem; border-top: 1px solid var(--color-rule); }
-  .paper { scroll-margin-top: 6rem; }
-  .paper:target h3 { color: var(--color-red); }
   /* Until the intro runs, keep the mark hidden; reveal anyway after 2 s if JS never arrives. */
   :global(.js) .hero :global(.hero-mark) { visibility: hidden; animation: hm-reveal 0s 2s forwards; }
   :global(.js.hm-ready) .hero :global(.hero-mark) { visibility: visible; animation: none; }

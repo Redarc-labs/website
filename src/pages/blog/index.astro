@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import Stray from '../../components/Stray.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../../lib/date';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+<Base
+  title="Blog · Redarc Labs"
+  description="Posts from Redarc Labs: findings explained in plain language, notes on method, and news from the lab and its cohorts."
+  ogDescription="Findings, method notes and news from Redarc Labs."
+  keywords="AI safety blog, interpretability, model organisms, Redarc Labs"
+>
+  <main id="main">
+    <Section first title="Blog">
+      <p class="lead" style="margin-bottom: 3rem;">
+        Findings explained in plain language, notes on method, and news from the lab. Newest first.
+      </p>
+
+      {posts.length === 0 ? (
+        <div class="flex items-center gap-6">
+          <Stray pose="sleep" size={56} />
+          <p class="text" style="margin: 0;">
+            The first post is on its way. Until then, the <a class="link" href="/papers">papers</a> and the <a class="link" href="/research-log">research log</a> have the latest.
+          </p>
+        </div>
+      ) : (
+        <div class="stack-sm">
+          {posts.map((p) => {
+            const meta = [formatDate(p.data.date), p.data.authors.join(', '), ...p.data.tags].filter(Boolean);
+            return (
+              <a href={`/blog/${p.id}`} class="card">
+                <p class="label">{meta.join(' · ')}</p>
+                <h2 class="h3">{p.data.title}</h2>
+                <p style="color: var(--color-ink-sec); margin: 0;">{p.data.summary}</p>
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </Section>
+  </main>
+</Base>
