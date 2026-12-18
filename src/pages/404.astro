@@ -48,21 +48,6 @@ import { MARK } from '../lib/logo.mjs';
 </style>
 
 <script>
-  import { animate, createTimeline } from 'animejs';
-
-  const wrap = document.querySelector<HTMLElement>('.nf-stray');
-  const svg = wrap?.querySelector<SVGSVGElement>('.stray');
-  if (wrap && svg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // Walk in from the right, swapping leg frames, then stop and shrug.
-    wrap.style.opacity = '0';
-    let step = 0;
-    svg.dataset.pose = 'walkA';
-    const swap = setInterval(() => { svg.dataset.pose = step++ % 2 ? 'walkA' : 'walkB'; }, 160);
-    createTimeline({ delay: 300 })
-      .add(wrap, { translateX: [160, 0], duration: 1400, ease: 'outQuad' })
-      .add(wrap, { translateY: [0, -4, 0, -4, 0], duration: 1400, ease: 'inOutSine' }, '<<')
-      .call(() => { clearInterval(swap); svg.dataset.pose = 'shrug'; })
-      .add(wrap, { translateY: [0, -6, 0], duration: 360, ease: 'outQuad' });
-    animate(wrap, { opacity: [0, 1], duration: 300, delay: 300 });
-  }
+  // Motion lives in src/scripts so the anime.js Editor can save into it.
+  import '../scripts/not-found.ts';
 </script>
