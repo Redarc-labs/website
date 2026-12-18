@@ -63,4 +63,17 @@ const researchLog = defineCollection({
   }),
 });
 
-export const collections = { talks, workshops, curriculum, researchLog };
+// Blog: longer posts from the lab. Drafts stay off the live site.
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    authors: z.array(z.string()).default([]),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { talks, workshops, curriculum, researchLog, blog };

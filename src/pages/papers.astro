@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { pubs, earlier, slug } from '../data/research';
+---
+<Base
+  title="Papers · Redarc Labs"
+  description="Papers from Redarc Labs on non-model capabilities: instrument calibration, steering audits, abstention and multi-agent probes. Three at NeurIPS 2026 workshops, one under review and one preprint."
+  ogDescription="Three papers at NeurIPS 2026 workshops, one under review and one preprint."
+  keywords="AI safety papers, interpretability evaluation, model organisms, NeurIPS 2026 workshop"
+>
+  <main id="main">
+    <Section first id="papers" title="Papers" note="* co-first author">
+      <p class="text" style="margin-bottom: 3rem;">
+        Three papers at NeurIPS 2026 workshops, one under review and one preprint. Workshop papers are non-archival.
+      </p>
+      <div class="stack">
+        {pubs.map((p) => (
+          <article id={slug(p.short)} class="paper">
+            <p class="label" style="margin-bottom: 0.5rem;">{p.venue}</p>
+            <h2 class="h3" style="margin-bottom: 0.5rem; max-width: 40ch;">
+              {p.href ? <a class="link-title" href={p.href} target="_blank" rel="noopener noreferrer">{p.title}</a> : p.title}
+            </h2>
+            <p style="font-size: 0.9375rem; color: var(--color-ink-sec); margin: 0 0 0.75rem;">{p.authors}</p>
+            <p class="text" style="margin-bottom: 0.875rem;">{p.finding}</p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2">
+              {p.href && <a class="link" href={p.href} target="_blank" rel="noopener noreferrer">Read the paper</a>}
+              {p.cohort && <a class="link" href="/workshops/cohort-01">From cohort 01</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section id="earlier" tone="warm" title="Earlier work">
+      <ul class="stack-sm" style="list-style: none; margin: 0; padding: 0;">
+        {earlier.map((p) => (
+          <li>
+            <p class="label" style="margin-bottom: 0.25rem;">{p.venue}</p>
+            <a class="link-title" href={p.href} target="_blank" rel="noopener noreferrer" style="font-size: 1.0625rem; font-weight: 500;">{p.title}</a>
+            <p style="font-size: 0.9375rem; color: var(--color-ink-sec); margin: 0.25rem 0 0;">{p.authors}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  </main>
+</Base>
+
+<style>
+  .paper { scroll-margin-top: 6rem; }
+  .paper:target h2 { color: var(--color-red); }
+</style>

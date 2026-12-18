@@ -2,14 +2,14 @@
 import ThemeToggle from './ThemeToggle.astro';
 import Logo from './Logo.astro';
 
-// Section anchors start with `/` so they resolve to the homepage from any route.
+// Each item is a page; `section` lists the paths that mark it as current.
 const links = [
-  { label: 'Papers', href: '/#papers' },
-  { label: 'Open questions', href: '/#questions' },
+  { label: 'Papers', href: '/papers', section: ['/papers'] },
+  { label: 'Research', href: '/research', section: ['/research'] },
   { label: 'Teaching', href: '/community', section: ['/community', '/curriculum', '/workshops', '/talks', '/research-log'] },
-  { label: 'Team', href: '/#team' },
+  { label: 'Team', href: '/team', section: ['/team'] },
+  { label: 'Blog', href: '/blog', section: ['/blog'] },
 ];
-// The teaching pages mark "Teaching" as the current section.
 const path = Astro.url.pathname;
 const current = (l: (typeof links)[number]) =>
   l.section?.some((p) => path === p || path.startsWith(p + '/')) ? 'page' : undefined;
