@@ -20,7 +20,7 @@ if (mark && !reduce) {
   intro.add(ink, { id: 'Arc draw', draw: ['0 0', '0 1'], duration: 900, ease: 'inOutQuart' }, 1);
   intro.add(seg, { id: 'Segment fade', opacity: { from: 0, to: 1 }, duration: 250, ease: 'linear' }, '-=200');
   // The stretch that went wrong slides out of line.
-  intro.add(seg, { id: 'Segment lift', translateY: { from: shift, to: 0 }, duration: 700, ease: 'outBack(1.6)' }, '+=250');
+  intro.add(seg, { id: 'Segment lift', translateY: { from: shift, to: 0 }, duration: 700, ease: 'outQuart' }, '+=250');
   intro.init();
 } else {
   root.classList.add('hm-ready');

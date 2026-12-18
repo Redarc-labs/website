@@ -20,7 +20,7 @@ const Title = first ? 'h1' : 'h2';
 <section id={id} class:list={['sec', { 'sec-first': first, 'sec-warm': tone === 'warm' }]}>
   <div class="container-site">
     <div class="grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-16">
-      <div>
+      <div class="sec-head">
         {back && <a href={back.href} class="back">← {back.label}</a>}
         <Title class="h2">{title}</Title>
         {note && <p class="label" style="margin-top: 0.75rem;">{note}</p>}
@@ -34,4 +34,8 @@ const Title = first ? 'h1' : 'h2';
   section { background: var(--color-paper); }
   .sec-warm { background: var(--color-paper-warm); }
   .sec-first { padding-top: 8.5rem; }
+  /* Keep the title beside long content instead of leaving it stranded at the top. */
+  @media (min-width: 1024px) {
+    .sec-head { position: sticky; top: 6.5rem; align-self: start; }
+  }
 </style>

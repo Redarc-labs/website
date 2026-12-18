@@ -198,7 +198,7 @@ p, li { text-wrap: pretty; }
   .stack-sm > * + * { margin-top: 1.75rem; }
 
   /* Rendered markdown */
-  .prose { color: var(--color-ink-sec); font-size: 1.0625rem; line-height: 1.75; }
+  .prose { color: var(--color-ink-sec); font-size: 1.0625rem; line-height: 1.75; max-width: 60ch; }
   .prose > :first-child { margin-top: 0; }
   .prose h2 { font-size: 1.1875rem; font-weight: 500; margin: 2rem 0 0.625rem; }
   .prose h3 { font-size: 1.0625rem; font-weight: 500; margin: 1.75rem 0 0.5rem; }
